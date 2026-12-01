@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
-<meta name="facebook-domain-verification" content="n57huzjh3wsk8bcjkbi77j1vd0sfhg" /><head>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
@@ -335,6 +335,7 @@
   .schermata .pallini i.on{background:var(--viola);}
   .schermata .badge-esaurito{background:var(--scuro);color:var(--bianco);}
   .schermata .slide img.foto,.schermata .galleria img,.schermata .galleria video{filter:none;}
+  .schermata img.ombra{filter:drop-shadow(0 2px 6px rgba(13,10,18,.22));}
   .schermata .taglie button{background:#FFFFFF;color:var(--scuro);border:1px solid rgba(13,10,18,.45);}
   .schermata .taglie button.on{background:var(--scuro);color:var(--bianco);border-color:var(--scuro);}
   .schermata .divisore img{filter:invert(1);}
@@ -639,7 +640,7 @@ function avanzaCoda(){
 const TOUCH = matchMedia('(pointer:coarse)').matches;
 const LEGGERO = TOUCH && ((navigator.deviceMemory && navigator.deviceMemory <= 4) ||
                           (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4));
-const V = '?v=44';
+const V = '?v=45';
 const pausa = ms => new Promise(r => setTimeout(r, ms));
 class Sprite3D {
   constructor(o){
@@ -959,6 +960,70 @@ const PEZZI = [
       'Nera, vestibilit\u00e0 oversize, con logo WEINERVILLE ad arco e stelle ricamato sul petto ed etichetta WEINERVILLE.',
       'Disponibile nelle taglie S, M e L.'
     ]
+  },
+  {
+    nome:'Top crop longsleeve reasons', prezzo:'\u20ac 24,90', presto:true,
+    ufficiale:true,
+    foto:['topcrop-capo.webp','topcrop-indossata.webp'],
+    taglie:[
+      { nome:'M', venduto:false, stripe:'', misure:[] },
+      { nome:'L', venduto:false, stripe:'', misure:[] }
+    ],
+    descrizione:[
+      'Top crop longsleeve WEINERVILLE.',
+      'Il suo design originale con maniche a lunghezza intermedia offre una reinterpretazione contemporanea dei classici della moda.',
+      'Colore bianco, con grafica sul petto ed etichetta WEINERVILLE.',
+      '95% cotone, 5% elastan.',
+      'Disponibile nelle taglie M e L.'
+    ]
+  },
+  {
+    nome:'Spider tee', prezzo:'\u20ac 24,90', presto:true,
+    ufficiale:true,
+    foto:['spider-capo.webp','spider-indossata.webp'],
+    taglie:[
+      { nome:'S', venduto:false, stripe:'', misure:[] },
+      { nome:'M', venduto:false, stripe:'', misure:[] },
+      { nome:'L', venduto:false, stripe:'', misure:[] }
+    ],
+    descrizione:[
+      'Cropped oversized tee WEINERVILLE, linea streetwear moderna.',
+      'Colore nero, con grafica arancione sul petto ed etichetta WEINERVILLE.',
+      '100% cotone, grammatura 200 g/m\u00b2.',
+      'Disponibile nelle taglie S, M e L.'
+    ]
+  },
+  {
+    nome:'Fluffy hoody metal', prezzo:'\u20ac 24,90', presto:true,
+    ufficiale:true,
+    foto:['hoody-capo.webp','hoody-indossata.webp'],
+    taglie:[
+      { nome:'S', venduto:false, stripe:'', misure:[] },
+      { nome:'M', venduto:false, stripe:'', misure:[] },
+      { nome:'L', venduto:false, stripe:'', misure:[] }
+    ],
+    descrizione:[
+      'Felpa WEINERVILLE nera, con logo viola sul petto ed etichetta WEINERVILLE.',
+      'Il design curato nei dettagli garantisce una vestibilit\u00e0 comoda, ideale sia da portare a strati sia da sola.',
+      '70% cotone, 30% poliestere, grammatura 330 g/m\u00b2.',
+      'Disponibile nelle taglie S, M e L.'
+    ]
+  },
+  {
+    nome:'Tee nicotine time', prezzo:'\u20ac 24,90', presto:true,
+    ufficiale:true,
+    foto:['nicotine-capo.webp','nicotine-indossata.webp'],
+    taglie:[
+      { nome:'S', venduto:false, stripe:'', misure:[] },
+      { nome:'M', venduto:false, stripe:'', misure:[] },
+      { nome:'L', venduto:false, stripe:'', misure:[] }
+    ],
+    descrizione:[
+      'Cropped oversized tee WEINERVILLE, linea streetwear moderna.',
+      'Colore bianco, con grafica \u201cNicotine time\u201d sul petto ed etichetta WEINERVILLE.',
+      '100% cotone, grammatura 200 g/m\u00b2.',
+      'Disponibile nelle taglie S, M e L.'
+    ]
   }
 ];
 const SPEDIZIONE = [['Spedizione','Calcolata al checkout in base al paese'],['Zone','Italia ed Europa'],['Tempi','2-4 giorni in Italia, 5-10 in Europa'],['Corriere','tracciato'],
@@ -981,8 +1046,10 @@ function linkAcquisto(p){
   return p.stripe + (p.stripe.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(rif);
 }
 function esaurito(p){ return p.venduto || p.nonDisponibile || (p.taglie && p.taglie.every(t => t.venduto)); }
-function etichettaStato(p){ return 'Esaurito'; }
-function badge(p){ return esaurito(p) ? '<span class="badge-esaurito">' + etichettaStato(p) + '</span>' : ''; }
+const nonAcq = p => esaurito(p) || !!p.presto;
+function etichettaStato(p){ return (p.presto && !esaurito(p)) ? 'Presto fuori' : 'Esaurito'; }
+function badge(p){ return nonAcq(p) ? '<span class="badge-esaurito">' + etichettaStato(p) + '</span>' : ''; }
+const ombra = f => /^(topcrop|nicotine)-capo/.test(f) ? ' ombra' : '';
 const isVideo = f => /\.(mp4|webm)$/i.test(f);
 const copertina = p => p.copertina || p.foto.find(f => !isVideo(f)) || p.foto[0];
 function mediaGalleria(f){
@@ -991,14 +1058,14 @@ function mediaGalleria(f){
     return '<video poster="' + base + '-poster.webp' + V + '" muted playsinline loop autoplay preload="metadata">' +
            '<source src="' + base + '.mp4' + V + '" type="video/mp4"><source src="' + base + '.webm' + V + '" type="video/webm"></video>';
   }
-  return '<img src="' + f + V + '" alt="">';
+  return '<img' + (ombra(f) ? ' class="ombra"' : '') + ' src="' + f + V + '" alt="">';
 }
 function creaCard(i, soloFoto){
   const p = PEZZI[i];
   if (soloFoto || !p.grafica){
     const a = document.createElement('article');
     a.className = 'capo';
-    a.innerHTML = badge(p) + '<div class="slideshow"><div class="slide attiva"><img class="foto" loading="lazy" decoding="async" src="' + copertina(p) + V + '" alt="' + p.nome + '"></div></div>' +
+    a.innerHTML = badge(p) + '<div class="slideshow"><div class="slide attiva"><img class="foto' + ombra(copertina(p)) + '" loading="lazy" decoding="async" src="' + copertina(p) + V + '" alt="' + p.nome + '"></div></div>' +
                   '<div class="capo-info"><h2 class="capo-nome">' + p.nome + '</h2><span class="capo-prezzo">' + p.prezzo + '</span></div>';
     if (esaurito(p)) a.classList.add('esaurito');
     a.addEventListener('click', () => apriScheda(i));
@@ -1022,7 +1089,7 @@ function creaCard(i, soloFoto){
   art.innerHTML = badge(p) +
     '<div class="slideshow">' +
       '<div class="slide attiva">' + slide1 + '</div>' +
-      '<div class="slide"><img class="foto" loading="lazy" decoding="async" src="' + copertina(p) + V + '" alt="' + p.nome + '"></div>' +
+      '<div class="slide"><img class="foto' + ombra(copertina(p)) + '" loading="lazy" decoding="async" src="' + copertina(p) + V + '" alt="' + p.nome + '"></div>' +
     '</div>' +
     '<div class="capo-info"><h2 class="capo-nome">' + p.nome + '</h2><span class="capo-prezzo">' + p.prezzo + '</span></div>';
   art.addEventListener('click', () => apriScheda(i));
@@ -1044,7 +1111,7 @@ function creaCard(i, soloFoto){
 const homeGriglia = document.getElementById('home-griglia');
 PEZZI.slice(0, 2).forEach((_, i) => homeGriglia.appendChild(creaCard(i)));
 const catGriglia = document.getElementById('catalogo-griglia');
-const isOfficial = p => /weinerville/i.test(p.nome);
+const isOfficial = p => p.ufficiale || /weinerville/i.test(p.nome);
 const CARD_CAT = PEZZI.map((p, i) => { const c = creaCard(i, true); c.dataset.tipo = isOfficial(p) ? 'official' : 'custom'; c.dataset.nome = p.nome.toLowerCase(); catGriglia.appendChild(c); return c; });
 let filtroAttivo = 'tutti';
 function filtraCatalogo(){
@@ -1159,8 +1226,8 @@ function apriScheda(i){
     notaT.style.display = 'none';
     notaT.textContent = '';
   }
-  document.getElementById('scheda-carrello').style.display = esaurito(p) ? 'none' : '';
-  if (esaurito(p)){
+  document.getElementById('scheda-carrello').style.display = nonAcq(p) ? 'none' : '';
+  if (nonAcq(p)){
     compra.href = '#'; compra.querySelector('span').textContent = etichettaStato(p); compra.classList.add('venduto');
   } else if (p.stripe){
     compra.href = linkAcquisto(p); compra.target = '_blank'; compra.rel = 'noopener';
@@ -1182,7 +1249,7 @@ function apriScheda(i){
     if (j === i) return;
     const a = document.createElement('article');
     a.className = 'capo';
-    a.innerHTML = '<div class="slideshow"><div class="slide attiva"><img class="foto" loading="lazy" src="' + copertina(q) + V + '" alt="' + q.nome + '"></div></div>' +
+    a.innerHTML = '<div class="slideshow"><div class="slide attiva"><img class="foto' + ombra(copertina(q)) + '" loading="lazy" src="' + copertina(q) + V + '" alt="' + q.nome + '"></div></div>' +
                   '<div class="capo-info"><h2 class="capo-nome">' + q.nome + '</h2><span class="capo-prezzo">' + q.prezzo + '</span></div>';
     a.addEventListener('click', () => { apriScheda(j); scheda.scrollTop = 0; });
     altri.appendChild(a);
@@ -1210,7 +1277,7 @@ function apriPopup(tipo){
     titolo = 'Tabella misure';
     const gruppi = p.taglie ? p.taglie : [{nome: p.taglia, misure: p.misure}];
     html = gruppi.map(g => '<div class="popup-righe"><div class="testa"><span>Taglia</span><span>' + g.nome + (g.venduto ? ' \u00b7 esaurita' : '') + '</span></div>' +
-      g.misure.map(r => '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>').join('') + '</div>').join('<div style="height:8px"></div>') +
+      (g.misure.length ? g.misure : [['Misure','in arrivo']]).map(r => '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>').join('') + '</div>').join('<div style="height:8px"></div>') +
       '<a class="popup-nota" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Domanda taglia ' + p.nome) + '">Dubbi sulla taglia? Scrivici \u2192</a>';
   } else if (tipo === 'spedizione'){
     titolo = 'Spedizione e resi';
