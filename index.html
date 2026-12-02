@@ -268,6 +268,25 @@
     font-family:'Anton',sans-serif;font-size:1.35rem;letter-spacing:.08em;text-transform:uppercase;color:var(--chrome);
   }
   .catalogo-corpo{max-width:520px;margin:0 auto;width:100%;padding:6px 16px 40px;}
+
+  .catalogo-sezione{margin:8px 0 24px;}
+  .catalogo-sezione-titolo{
+    display:flex;align-items:center;gap:7px;width:100%;padding:7px 0 9px;
+    border:0;background:transparent;color:var(--scuro);text-align:left;cursor:pointer;
+    font-family:'Anton',sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .catalogo-sezione-freccia{font-family:Arial,sans-serif;font-size:.72rem;line-height:1;transition:transform .18s ease;}
+  .catalogo-sezione.chiusa .catalogo-sezione-freccia{transform:rotate(-90deg);}
+  .catalogo-sezione.chiusa .griglia{display:none;}
+  .catalogo-sezione .griglia{margin-top:0;}
+  .catalogo-avvisami{
+    max-width:440px;margin:34px auto 28px;padding:24px 12px 12px;text-align:center;
+    border-top:1px solid rgba(0,0,0,.14);
+  }
+  .catalogo-avvisami .avvisami-titolo{color:var(--scuro);}
+  .catalogo-avvisami .avvisami-testo{color:var(--scuro);opacity:.72;}
+  .catalogo-avvisami .avvisami-esito{color:transparent;min-height:0;margin:0;}
+
   /* ---- BARRA FISSA DELLO SHOP: menu | logo inciso | lente, carrello ---- */
   .barra-shop{
     position:sticky;top:0;z-index:30;background:#FFFFFF;
@@ -504,7 +523,7 @@
 <!-- AVVISAMI DEL PROSSIMO PEZZO -->
 <section class="avvisami" id="avvisami">
   <div class="avvisami-titolo">Avvisami del prossimo pezzo</div>
-  <p class="avvisami-testo">Pezzi unici: quando escono, spariscono. Premi il tasto, parte una email già pronta: tu la invii e sei il primo a saperlo.</p>
+  <p class="avvisami-testo">Piccola produzione. ti avviseremo via email quando usciranno i prossimi capi</p>
   <a class="chrome avvisami-btn" id="avvisami-btn" href="#"><span>Avvisami</span></a>
   <div class="avvisami-esito" id="avvisami-esito"></div>
 </section>
@@ -521,10 +540,16 @@
   </div>
   <div class="cerca-riga" id="cerca-riga"><input type="search" id="cerca-input" placeholder="cerca un articolo" autocomplete="off" autocapitalize="off"></div>
   <div class="catalogo-corpo">
-    <div class="griglia" id="catalogo-griglia"></div>
+    <div id="catalogo-sezioni"></div>
     <div class="catalogo-vuoto" id="catalogo-vuoto">Nessun articolo trovato</div>
   </div>
   <div class="divisore sfasato" aria-hidden="true"><img loading="lazy" decoding="async" src="skater.png?v=44" alt=""></div>
+  <section class="catalogo-avvisami avvisami" aria-label="Avvisami del prossimo pezzo">
+    <div class="avvisami-titolo">Avvisami del prossimo pezzo</div>
+    <p class="avvisami-testo">Piccola produzione. ti avviseremo via email quando usciranno i prossimi capi</p>
+    <a class="chrome avvisami-btn" id="avvisami-btn-shop" href="#"><span>Avvisami</span></a>
+    <div class="avvisami-esito" aria-live="polite"></div>
+  </section>
 </div>
 
 
@@ -640,7 +665,7 @@ function avanzaCoda(){
 const TOUCH = matchMedia('(pointer:coarse)').matches;
 const LEGGERO = TOUCH && ((navigator.deviceMemory && navigator.deviceMemory <= 4) ||
                           (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4));
-const V = '?v=45';
+const V = '?v=46';
 const pausa = ms => new Promise(r => setTimeout(r, ms));
 class Sprite3D {
   constructor(o){
@@ -799,10 +824,13 @@ logoSpin.addEventListener('keydown', e => {
 
 
 /* ---- AVVISAMI ---- */
-document.getElementById('avvisami-btn').addEventListener('click', e => {
-  e.preventDefault();
-  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Avvisami del prossimo pezzo') + '&body=' + encodeURIComponent('Ciao! Avvisami quando esce il prossimo pezzo WEINERVILLE.');
-  document.getElementById('avvisami-esito').textContent = 'Si apre la tua email: basta premere invia.';
+['avvisami-btn','avvisami-btn-shop'].forEach(id => {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Avvisami del prossimo pezzo') + '&body=' + encodeURIComponent('Ciao! Avvisami quando esce il prossimo pezzo WEINERVILLE.');
+  });
 });
 
 /* ---- MENU A TENDINA + PAGINE ---- */
@@ -921,7 +949,7 @@ const PEZZI = [
   {
     nome:'Tribal long sleeve WEINERVILLE', prezzo:'\u20ac 24,90', stripe:'https://buy.stripe.com/00w14p8jFeX6aZk6NvfAc09',
     ufficiale:true,
-    foto:['felpa-capo.webp','felpa-indossata-1.webp','felpa-video.mp4'],
+    foto:['tribal-long-sleeve-nuova.webp','felpa-indossata-1.webp','felpa-video.mp4'],
     taglie:[
       { nome:'S', venduto:false, stripe:'', misure:[['Lunghezza','62 cm'],['Larghezza','58 cm'],['Manica al collo','78 cm']] },
       { nome:'M', venduto:false, stripe:'', misure:[['Lunghezza','64 cm'],['Larghezza','59 cm'],['Manica al collo','80 cm']] },
@@ -937,7 +965,7 @@ const PEZZI = [
   {
     nome:'WEINERVILLE tee', prezzo:'\u20ac 24,90', nonDisponibile:true,
     ufficiale:true,
-    foto:['wtee-capo.webp','wtee-indossata.webp'],
+    foto:['weinerville-tee-nuova.webp','wtee-indossata.webp'],
     taglia:'M',
     misure:[['Larghezza','52 cm'],['Lunghezza','70 cm'],['Manica al collo','38 cm']],
     descrizione:[
@@ -949,7 +977,7 @@ const PEZZI = [
   {
     nome:'WEINERVILLE arched tee', prezzo:'\u20ac 24,90', stripe:'https://buy.stripe.com/3cIfZj6bx5mw2sO0p7fAc0a',
     ufficiale:true,
-    foto:['atee-capo.webp','atee-indossata.webp','atee-dettaglio.webp'],
+    foto:['weinerville-arched-tee-nuova.webp','atee-indossata.webp','atee-dettaglio.webp'],
     taglie:[
       { nome:'S', venduto:false, stripe:'', misure:[['Lunghezza','76 cm'],['Larghezza','51 cm'],['Manica al collo','40 cm']] },
       { nome:'M', venduto:false, stripe:'', misure:[['Lunghezza','77,5 cm'],['Larghezza','51 cm'],['Manica al collo','44 cm']] },
@@ -1012,7 +1040,7 @@ const PEZZI = [
   {
     nome:'Tee nicotine time', prezzo:'\u20ac 24,90', presto:true,
     ufficiale:true,
-    foto:['nicotine-capo.webp','nicotine-indossata.webp'],
+    foto:['nicotine-time-tee-nuova.webp','nicotine-indossata.webp'],
     taglie:[
       { nome:'S', venduto:false, stripe:'', misure:[] },
       { nome:'M', venduto:false, stripe:'', misure:[] },
@@ -1110,9 +1138,35 @@ function creaCard(i, soloFoto){
 }
 const homeGriglia = document.getElementById('home-griglia');
 PEZZI.slice(0, 2).forEach((_, i) => homeGriglia.appendChild(creaCard(i)));
-const catGriglia = document.getElementById('catalogo-griglia');
+const catalogoSezioni = document.getElementById('catalogo-sezioni');
 const isOfficial = p => p.ufficiale || /weinerville/i.test(p.nome);
-const CARD_CAT = PEZZI.map((p, i) => { const c = creaCard(i, true); c.dataset.tipo = isOfficial(p) ? 'official' : 'custom'; c.dataset.nome = p.nome.toLowerCase(); catGriglia.appendChild(c); return c; });
+const categorieShop = [
+  {nome:'Tees', prodotti:['Spider tee','Tee nicotine time','WEINERVILLE arched tee','Top crop longsleeve reasons','WEINERVILLE tee','Tee Champion sigil custom','Polo Levi’s affliction custom']},
+  {nome:'Hoods', prodotti:['Fluffy hoody metal','Tribal long sleeve WEINERVILLE']},
+  {nome:'Denim', prodotti:['Jeans tribal love Cache Cache custom']}
+];
+const CARD_CAT = [];
+const SEZIONI_CAT = [];
+categorieShop.forEach(cat => {
+  const sezione = document.createElement('section');
+  sezione.className = 'catalogo-sezione';
+  const titolo = document.createElement('button');
+  titolo.type = 'button'; titolo.className = 'catalogo-sezione-titolo';
+  titolo.innerHTML = '<span class="catalogo-sezione-freccia">&gt;</span><span>' + cat.nome + '</span>';
+  const griglia = document.createElement('div'); griglia.className = 'griglia';
+  titolo.addEventListener('click', () => sezione.classList.toggle('chiusa'));
+  sezione.append(titolo, griglia); catalogoSezioni.appendChild(sezione);
+  SEZIONI_CAT.push({sezione, griglia, cards:[]});
+  cat.prodotti.forEach(nome => {
+    const i = PEZZI.findIndex(p => p.nome.toLowerCase() === nome.toLowerCase());
+    if (i < 0) return;
+    const p = PEZZI[i], c = creaCard(i, true);
+    c.dataset.tipo = isOfficial(p) ? 'official' : 'custom';
+    c.dataset.nome = p.nome.toLowerCase();
+    griglia.appendChild(c); CARD_CAT.push(c);
+    SEZIONI_CAT[SEZIONI_CAT.length-1].cards.push(c);
+  });
+});
 let filtroAttivo = 'tutti';
 function filtraCatalogo(){
   const q = document.getElementById('cerca-input').value.trim().toLowerCase();
@@ -1120,6 +1174,10 @@ function filtraCatalogo(){
   CARD_CAT.forEach(c => {
     const ok = (filtroAttivo === 'tutti' || c.dataset.tipo === filtroAttivo) && (!q || c.dataset.nome.includes(q));
     c.style.display = ok ? '' : 'none'; if (ok) n++;
+  });
+  SEZIONI_CAT.forEach(gr => {
+    const visibili = gr.cards.some(c => c.style.display !== 'none');
+    gr.sezione.style.display = visibili ? '' : 'none';
   });
   document.getElementById('catalogo-vuoto').classList.toggle('on', n === 0);
 }
