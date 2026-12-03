@@ -146,10 +146,10 @@
 
   /* ---- HOME: due pezzi in vista ---- */
   .home{max-width:520px;margin:0 auto;padding:18px 16px 10px;}
-  .griglia{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
+  .griglia{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .capo{cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .slideshow{
-    position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;
+    position:relative;aspect-ratio:4/5;overflow:hidden;
     background:transparent;
   }
   .slide{
@@ -199,6 +199,7 @@
     background:linear-gradient(180deg,#eef0f5 0%,#7b8090 42%,#fafbfd 50%,#969baa 62%,#c4c8d3 100%);
     -webkit-tap-highlight-color:transparent;
   }
+  /* riflesso di luce che scorre sul metallo (solo transform: leggero per il telefono) */
   .chrome::after{
     content:'';position:absolute;top:-60%;left:-40%;width:35%;height:220%;
     background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 100%);
@@ -223,7 +224,7 @@
   .divisore.sfasato img{animation-delay:-3.7s;}
   @keyframes corsa{from{transform:translateX(0);} to{transform:translateX(calc(-100vw - 125px));}}
 
-  /* ---- MODALITA' RIDOTTA ---- */
+  /* ---- MODALITA' RIDOTTA: si attiva da sola se il dispositivo non regge le animazioni ---- */
   body.lento .lampo span, body.lento .divisore img, body.lento .chrome::after, body.lento .menu-btn{animation:none !important;}
   body.lento .divisore img{left:auto;right:10px;transform:none;}
 
@@ -247,6 +248,7 @@
   .avvisami-esito{font-size:.66rem;color:var(--viola-chiaro);margin-top:10px;min-height:1em;}
 
   /* ---- CATALOGO (tutti i pezzi) ---- */
+  /* le schermate interne (shop, schede, pagine) sono bianche: i capi neri si vedono */
   .schermata{
     position:fixed;inset:0;z-index:600;
     background:#FFFFFF;color:var(--scuro);
@@ -265,14 +267,34 @@
   .schermata-titolo{
     font-family:'Anton',sans-serif;font-size:1.35rem;letter-spacing:.08em;text-transform:uppercase;color:var(--chrome);
   }
-  .catalogo-corpo{max-width:520px;margin:0 auto;width:100%;padding:14px 16px 40px;}
+  .catalogo-corpo{max-width:520px;margin:0 auto;width:100%;padding:6px 16px 40px;}
+
+  .catalogo-sezione{margin:8px 0 24px;}
+  .catalogo-sezione-titolo{
+    display:flex;align-items:center;gap:7px;width:100%;padding:7px 0 9px;
+    border:0;background:transparent;color:var(--scuro);text-align:left;cursor:pointer;
+    font-family:'Anton',sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .catalogo-sezione-freccia{font-family:Arial,sans-serif;font-size:.72rem;line-height:1;transition:transform .18s ease;}
+  .catalogo-sezione.chiusa .catalogo-sezione-freccia{transform:rotate(-90deg);}
+  .catalogo-sezione.chiusa .griglia{display:none;}
+  .catalogo-sezione .griglia{margin-top:0;}
+  .catalogo-avvisami{
+    max-width:440px;margin:34px auto 28px;padding:24px 12px 12px;text-align:center;
+    border-top:1px solid rgba(0,0,0,.14);
+  }
+  .catalogo-avvisami .avvisami-titolo{color:var(--scuro);}
+  .catalogo-avvisami .avvisami-testo{color:var(--scuro);opacity:.72;}
+  .catalogo-avvisami .avvisami-esito{color:transparent;min-height:0;margin:0;}
+
   /* ---- BARRA FISSA DELLO SHOP: menu | logo inciso | lente, carrello ---- */
   .barra-shop{
     position:sticky;top:0;z-index:30;background:#FFFFFF;
     display:grid;grid-template-columns:88px 1fr 88px;align-items:center;
-    padding:6px 12px;border-bottom:1px solid rgba(0,0,0,.12);box-shadow:0 2px 10px rgba(0,0,0,.08);
+    padding:8px 12px;border-bottom:1px solid rgba(0,0,0,.12);box-shadow:0 2px 10px rgba(0,0,0,.08);
   }
   .barra-shop .menu-btn{position:static;display:flex !important;top:auto;left:auto;}
+  .barra-shop{padding:6px 12px;}
   .logo-fermo{display:block;width:100%;height:82px;object-fit:contain;margin:0 auto;
     filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));}
   .barra-icone{display:flex;gap:6px;justify-content:flex-end;}
@@ -321,7 +343,7 @@
     color:var(--chrome);opacity:.5;margin-bottom:16px;
   }
 
-  /* ---- TEMA CHIARO dentro le schermate: immagini Shop Now uniformi ---- */
+  /* ---- TEMA CHIARO dentro le schermate ---- */
   .schermata .tasto-icona,.schermata .schermata-titolo,.schermata .capo-nome,.schermata .scheda-nome,
   .schermata .altri-titolo,.schermata .pagamenti,.schermata .pagamenti .altri-metodi,.schermata .sezione-sotto,
   .schermata .pagina-corpo h1,.schermata .pagina-corpo p,.schermata .pagina-corpo .grande{color:var(--scuro);}
@@ -331,15 +353,8 @@
   .schermata .pallini i{background:var(--scuro);}
   .schermata .pallini i.on{background:var(--viola);}
   .schermata .badge-esaurito{background:var(--scuro);color:var(--bianco);}
-  .schermata .slideshow{
-    width:100%;aspect-ratio:4/5;border-radius:6px;
-    background:#F6F5F9;border:1px solid rgba(13,10,18,.08);
-  }
-  .schermata .slide img.foto{
-    width:100%;height:100%;object-fit:contain;padding:8px;filter:none;
-  }
-  .schermata .galleria img,.schermata .galleria video{filter:none;}
-  .schermata img.ombra{filter:none;}
+  .schermata .slide img.foto,.schermata .galleria img,.schermata .galleria video{filter:none;}
+  .schermata img.ombra{filter:drop-shadow(0 2px 6px rgba(13,10,18,.22));}
   .schermata .taglie button{background:#FFFFFF;color:var(--scuro);border:1px solid rgba(13,10,18,.45);}
   .schermata .taglie button.on{background:var(--scuro);color:var(--bianco);border-color:var(--scuro);}
   .schermata .divisore img{filter:invert(1);}
@@ -406,7 +421,7 @@
     text-align:center;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;
     color:var(--chrome);opacity:.5;margin-top:10px;
   }
-  .altri{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
+  .altri{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 
   /* ---- POPUP centrale ---- */
   #popup{position:fixed;inset:0;z-index:700;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,4,8,.8);}
@@ -418,6 +433,7 @@
     aspect-ratio:745/760;
   }
   .popup-cornice{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;}
+  /* la finestra interna della cornice */
   .popup-finestra{
     position:absolute;left:22.4%;right:21.2%;top:28.8%;bottom:30.8%;
     background:#0D0A12;border-radius:9px;
@@ -426,6 +442,7 @@
     scrollbar-width:none;
   }
   .popup-finestra::-webkit-scrollbar{display:none;}
+  /* il tasto chiudi coincide con la "x" disegnata sulla cornice */
   .popup-chiudi{
     position:absolute;left:59%;right:23.5%;top:1.5%;height:13%;
     background:none;border:none;cursor:pointer;font-size:0;
@@ -506,7 +523,7 @@
 <!-- AVVISAMI DEL PROSSIMO PEZZO -->
 <section class="avvisami" id="avvisami">
   <div class="avvisami-titolo">Avvisami del prossimo pezzo</div>
-  <p class="avvisami-testo">Pezzi unici: quando escono, spariscono. Premi il tasto, parte una email già pronta: tu la invii e sei il primo a saperlo.</p>
+  <p class="avvisami-testo">Piccola produzione. ti avviseremo via email quando usciranno i prossimi capi</p>
   <a class="chrome avvisami-btn" id="avvisami-btn" href="#"><span>Avvisami</span></a>
   <div class="avvisami-esito" id="avvisami-esito"></div>
 </section>
@@ -523,10 +540,16 @@
   </div>
   <div class="cerca-riga" id="cerca-riga"><input type="search" id="cerca-input" placeholder="cerca un articolo" autocomplete="off" autocapitalize="off"></div>
   <div class="catalogo-corpo">
-    <div class="griglia" id="catalogo-griglia"></div>
+    <div id="catalogo-sezioni"></div>
     <div class="catalogo-vuoto" id="catalogo-vuoto">Nessun articolo trovato</div>
   </div>
   <div class="divisore sfasato" aria-hidden="true"><img loading="lazy" decoding="async" src="skater.png?v=44" alt=""></div>
+  <section class="catalogo-avvisami avvisami" aria-label="Avvisami del prossimo pezzo">
+    <div class="avvisami-titolo">Avvisami del prossimo pezzo</div>
+    <p class="avvisami-testo">Piccola produzione. ti avviseremo via email quando usciranno i prossimi capi</p>
+    <a class="chrome avvisami-btn" id="avvisami-btn-shop" href="#"><span>Avvisami</span></a>
+    <div class="avvisami-esito" aria-live="polite"></div>
+  </section>
 </div>
 
 
@@ -620,9 +643,9 @@ function entraNelSito(){
   ingresso.classList.add('chiuso');
   document.body.classList.remove('bloccato');
   document.body.classList.add('entrato');
-  setTimeout(() => { ingresso.style.display = 'none'; }, 600);
-  avviaVideoLoghi();
-  setTimeout(avanzaCoda, 600);
+  setTimeout(() => { ingresso.style.display = 'none'; }, 600);   // via del tutto: non copre più i campi sotto
+  avviaVideoLoghi();   // l'ingresso e' un tocco dell'utente: iOS in risparmio energetico accetta il play solo qui
+  setTimeout(avanzaCoda, 600);   // le grafiche dei pezzi partono dopo l'ingresso
 }
 function avviaVideoLoghi(){
   document.querySelectorAll('video.grafica-video').forEach(v => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); });
@@ -637,11 +660,12 @@ function avanzaCoda(){
   sp.carica(() => { if (sp.completo){ codaAttiva = false; setTimeout(avanzaCoda, 300); } });
 }
 
-/* ---- MOTORE SPRITE 3D ---- */
+/* ---- MOTORE SPRITE 3D (usato dal logo e dalle grafiche dei pezzi) ---- */
+/* MODALITA' LEGGERA: telefoni con poca memoria / CPU (molti Android) usano sprite a meta' risoluzione */
 const TOUCH = matchMedia('(pointer:coarse)').matches;
 const LEGGERO = TOUCH && ((navigator.deviceMemory && navigator.deviceMemory <= 4) ||
                           (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4));
-const V = '?v=45';
+const V = '?v=46';
 const pausa = ms => new Promise(r => setTimeout(r, ms));
 class Sprite3D {
   constructor(o){
@@ -651,6 +675,8 @@ class Sprite3D {
   }
   async carica(cb){
     if (this.caricato) return; this.caricato = true;
+    // Ogni tavola viene decodificata UNA volta sola e copiata in un canvas fuori schermo:
+    // niente piu' centinaia di ritagli che costringono il browser a ridecodificare l'immagine
     for (const src of this.fogli){
       const im = new Image(); im.decoding = 'async'; im.src = src + V;
       try { await im.decode(); } catch(e) { await new Promise(r => { im.onload = r; im.onerror = r; }); }
@@ -687,6 +713,7 @@ function disegna(forza){
 }
 LOGO.carica(() => disegna(true));
 
+/* canvas che ruotano da soli (logo in testata + grafiche dei pezzi) */
 const ROTANTI = [{sprite: LOGO, ctx: ctxLogo, ultimo: -1, visibile: true}];
 const inVista = new IntersectionObserver(e => e.forEach(x => {
   const r = ROTANTI.find(r => r.ctx.canvas === x.target); if (r) r.visibile = x.isIntersecting;
@@ -699,9 +726,9 @@ function controllaRitmo(t){
   tPrec = t;
   if (campioni.length >= 40){
     const ord = [...campioni].sort((a,b)=>a-b), mediana = ord[20];
-    if (mediana > 90){
+    if (mediana > 90){            // meno di ~11 fps per un po': il dispositivo non regge
       LENTO = true; document.body.classList.add('lento');
-      for (const r of ROTANTI) if (r.sprite.caricato) r.sprite.disegna(r.ctx, 0);
+      for (const r of ROTANTI) if (r.sprite.caricato) r.sprite.disegna(r.ctx, 0);   // fermo tutto sul primo fotogramma
       clearTimeout(lampoTimer); lampoTxt.textContent = 'WEINERVILLE'; lampoFit();
     }
   }
@@ -709,8 +736,8 @@ function controllaRitmo(t){
 function giraTutti(t){
   requestAnimationFrame(giraTutti);
   controllaRitmo(t);
-  if (LENTO && entrato) return;
-  if (LEGGERO && t - ultimoGiro < 33) return;
+  if (LENTO && entrato) return;         // in modalita' ridotta niente rotazioni
+  if (LEGGERO && t - ultimoGiro < 33) return;   // solo i telefoni deboli vanno a 30 fps
   ultimoGiro = t;
   const coperto = document.body.classList.contains('overlay-aperto');
   for (const r of ROTANTI){
@@ -747,8 +774,10 @@ function frame(){
 }
 requestAnimationFrame(frame);
 
+/* suono "spada" quando si fa girare il logo (parte da un tocco dell'utente, quindi il browser lo permette) */
 const SUONO_SPADA = new Audio('spada.mp3' + V); SUONO_SPADA.preload = 'auto'; SUONO_SPADA.volume = 0.7;
 let audioSbloccato = false, spadaSuonata = false;
+/* al primo tocco "sblocco" l'audio (i telefoni accettano il play solo dopo un tocco), senza farlo sentire */
 function sbloccaAudio(){
   if (audioSbloccato) return; audioSbloccato = true;
   try { SUONO_SPADA.volume = 0; const pr = SUONO_SPADA.play(); SUONO_SPADA.pause(); SUONO_SPADA.currentTime = 0;
@@ -756,6 +785,7 @@ function sbloccaAudio(){
     setTimeout(() => { SUONO_SPADA.pause(); SUONO_SPADA.currentTime = 0; SUONO_SPADA.volume = 0.8; }, 30);
   } catch(e) {}
 }
+/* suona una sola volta: quando il sito si apre e il logo sta girando */
 function suonaSpada(){
   if (spadaSuonata) return; spadaSuonata = true;
   try { SUONO_SPADA.volume = 0.8; SUONO_SPADA.currentTime = 0; const pr = SUONO_SPADA.play(); if (pr && pr.catch) pr.catch(() => {}); } catch(e) {}
@@ -792,11 +822,15 @@ logoSpin.addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); entraNelSito(); }
 });
 
+
 /* ---- AVVISAMI ---- */
-document.getElementById('avvisami-btn').addEventListener('click', e => {
-  e.preventDefault();
-  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Avvisami del prossimo pezzo') + '&body=' + encodeURIComponent('Ciao! Avvisami quando esce il prossimo pezzo WEINERVILLE.');
-  document.getElementById('avvisami-esito').textContent = 'Si apre la tua email: basta premere invia.';
+['avvisami-btn','avvisami-btn-shop'].forEach(id => {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Avvisami del prossimo pezzo') + '&body=' + encodeURIComponent('Ciao! Avvisami quando esce il prossimo pezzo WEINERVILLE.');
+  });
 });
 
 /* ---- MENU A TENDINA + PAGINE ---- */
@@ -806,16 +840,16 @@ const PAGINE = {
     '<h2>Email</h2><p class="grande"><a href="mailto:weinervillestore@gmail.com">weinervillestore@gmail.com</a></p>' +
     '<p>Rispondiamo alle richieste il prima possibile, generalmente entro 24/48 ore.</p>',
   sicurezza: '<h1>Sicurezza del pagamento</h1>' +
-    '<p>I pagamenti sono gestiti da Stripe. I dati della tua carta vengono inseriti direttamente sulla pagina protetta di Stripe e non passano mai dal nostro sito, che non li vede né li conserva.</p>' +
+    '<p>I pagamenti sono gestiti da Stripe. I dati della tua carta vengono inseriti direttamente sulla pagina protetta di Stripe e non passano mai dal nostro sito, che non li vede n\u00e9 li conserva.</p>' +
     '<p>Ogni transazione avviene tramite connessione cifrata.</p>',
   legali: '<h1>Note legali</h1>' +
     '<h2>Privacy</h2>' +
-    '<p>Raccogliamo solo i dati necessari a evadere il tuo ordine (nome, indirizzo di spedizione, email, telefono), forniti da te in fase di pagamento. Vengono usati esclusivamente per spedirti il capo e non sono ceduti a terzi. Il pagamento è gestito da Stripe secondo la sua privacy policy.</p>' +
+    '<p>Raccogliamo solo i dati necessari a evadere il tuo ordine (nome, indirizzo di spedizione, email, telefono), forniti da te in fase di pagamento. Vengono usati esclusivamente per spedirti il capo e non sono ceduti a terzi. Il pagamento \u00e8 gestito da Stripe secondo la sua privacy policy.</p>' +
     '<h2>Cookie</h2>' +
     '<p>Questo sito non utilizza cookie di profilazione o di marketing. Eventuali cookie tecnici servono solo al funzionamento della pagina di pagamento Stripe.</p>' +
     '<h2>Termini e condizioni</h2>' +
-    '<p>Ogni capo è un pezzo unico vintage di seconda mano, selezionato e customizzato a mano. Le piccole imperfezioni dovute all’usato fanno parte del prodotto. Il costo di spedizione viene calcolato al checkout in base al paese di destinazione e mostrato prima del pagamento.</p>' +
-    '<p>Spediamo in Italia e in Europa con corriere tracciato: 2-4 giorni lavorativi in Italia, 5-10 in Europa. Per consegne fuori dall’Unione Europea eventuali dazi o imposte all’arrivo sono a carico del cliente. Diritto di reso entro 14 giorni dal ricevimento, con rimborso completo del prezzo del capo: il pezzo deve tornare nelle stesse condizioni in cui è stato ricevuto.</p>' +
+    '<p>Ogni capo \u00e8 un pezzo unico vintage di seconda mano, selezionato e customizzato a mano. Le piccole imperfezioni dovute all\u2019usato fanno parte del prodotto. Il costo di spedizione viene calcolato al checkout in base al paese di destinazione e mostrato prima del pagamento.</p>' +
+    '<p>Spediamo in Italia e in Europa con corriere tracciato: 2-4 giorni lavorativi in Italia, 5-10 in Europa. Per consegne fuori dall\u2019Unione Europea eventuali dazi o imposte all\u2019arrivo sono a carico del cliente. Diritto di reso entro 14 giorni dal ricevimento, con rimborso completo del prezzo del capo: il pezzo deve tornare nelle stesse condizioni in cui \u00e8 stato ricevuto.</p>' +
     '<p>Per qualsiasi richiesta: <a href="mailto:weinervillestore@gmail.com">weinervillestore@gmail.com</a></p>'
 };
 const menuBtn = document.getElementById('menu-btn');
@@ -840,9 +874,9 @@ tendina.querySelectorAll('button').forEach(b => b.addEventListener('click', () =
   else if (b.dataset.link) window.open(b.dataset.link, '_blank', 'noopener');
 }));
 
-/* ---- BLOCCO LAMPO ---- */
+/* ---- BLOCCO LAMPO: frasi scritte a raffica, sempre a tutto riquadro ---- */
 const FRASI = ["Fatto in casa","Marchio italiano","Indipendente","Piccola produzione",
-               "Affidabilità","Fatto con cura","Seconda mano","Terza mano",
+               "Affidabilit\u00e0","Fatto con cura","Seconda mano","Terza mano",
                "Pensato in provincia","Pezzi unici"];
 const lampoBox = document.querySelector('.lampo');
 const lampoTxt = document.getElementById('lampo-testo');
@@ -875,7 +909,7 @@ window.addEventListener('resize', lampoFit);
 /* ---- DATI DEI PEZZI ---- */
 const PEZZI = [
   {
-    nome:'Tee Champion sigil custom', prezzo:'€ 24,90', stripe:'https://buy.stripe.com/bJe3cxeI33eogjEc7PfAc07',
+    nome:'Tee Champion sigil custom', prezzo:'\u20ac 24,90', stripe:'https://buy.stripe.com/bJe3cxeI33eogjEc7PfAc07',
     grafica:{tipo:'sprite', fogli:['logo1-spin-a.webp','logo1-spin-b.webp'], nfr:180, cols:9, perfoglio:90, fw:216, fh:378, giro:6000, larghezza:'54%'},
     foto:['champion-capo.webp','champion-indossata.webp','champion-dettaglio.webp'],
     taglia:'M',
@@ -887,7 +921,7 @@ const PEZZI = [
     ]
   },
   {
-    nome:'Jeans tribal love Cache Cache custom', prezzo:'€ 34,89', stripe:'https://buy.stripe.com/4gM4gBdDZ8yId7s2xffAc05', venduto:true,
+    nome:'Jeans tribal love Cache Cache custom', prezzo:'\u20ac 34,89', stripe:'https://buy.stripe.com/4gM4gBdDZ8yId7s2xffAc05', venduto:true,
     grafica:{tipo:'sprite', fogli:['logo2-spin-a.webp','logo2-spin-b.webp'], nfr:180, cols:9, perfoglio:90, fw:432, fh:202, giro:6000, larghezza:'96%'},
     foto:['jeans-capo.webp','jeans-fronte.webp','jeans-indossato-1.webp','jeans-indossato-2.webp'],
     taglia:'M',
@@ -901,21 +935,21 @@ const PEZZI = [
     ]
   },
   {
-    nome:'Polo Levi’s affliction custom', prezzo:'€ 24,90', stripe:'https://buy.stripe.com/4gM6oJczV6qA0kG2xffAc08',
+    nome:'Polo Levi\u2019s affliction custom', prezzo:'\u20ac 24,90', stripe:'https://buy.stripe.com/4gM6oJczV6qA0kG2xffAc08',
     foto:['polo-capo.webp','polo-indossata.webp','polo-dettaglio-1.webp','polo-dettaglio-2.webp'],
     taglia:'M',
     misure:[['Larghezza','48 cm'],['Lunghezza','70 cm'],['Manica al collo','35 cm']],
     descrizione:[
-      'Polo Levi’s vintage custom.',
+      'Polo Levi\u2019s vintage custom.',
       'Taglia M, 100% cotone.',
       'Colore blu navy.',
       'Ottime condizioni.'
     ]
   },
   {
-    nome:'Tribal long sleeve WEINERVILLE', prezzo:'€ 24,90', stripe:'https://buy.stripe.com/00w14p8jFeX6aZk6NvfAc09',
+    nome:'Tribal long sleeve WEINERVILLE', prezzo:'\u20ac 24,90', stripe:'https://buy.stripe.com/00w14p8jFeX6aZk6NvfAc09',
     ufficiale:true,
-    foto:['felpa-capo.webp','felpa-indossata-1.webp','felpa-video.mp4'],
+    foto:['tribal-long-sleeve-nuova.webp','felpa-indossata-1.webp','felpa-video.mp4'],
     taglie:[
       { nome:'S', venduto:false, stripe:'', misure:[['Lunghezza','62 cm'],['Larghezza','58 cm'],['Manica al collo','78 cm']] },
       { nome:'M', venduto:false, stripe:'', misure:[['Lunghezza','64 cm'],['Larghezza','59 cm'],['Manica al collo','80 cm']] },
@@ -929,9 +963,9 @@ const PEZZI = [
     ]
   },
   {
-    nome:'WEINERVILLE tee', prezzo:'€ 24,90', nonDisponibile:true,
+    nome:'WEINERVILLE tee', prezzo:'\u20ac 24,90', nonDisponibile:true,
     ufficiale:true,
-    foto:['wtee-capo.webp','wtee-indossata.webp'],
+    foto:['weinerville-tee-nuova.webp','wtee-indossata.webp'],
     taglia:'M',
     misure:[['Larghezza','52 cm'],['Lunghezza','70 cm'],['Manica al collo','38 cm']],
     descrizione:[
@@ -941,9 +975,9 @@ const PEZZI = [
     ]
   },
   {
-    nome:'WEINERVILLE arched tee', prezzo:'€ 24,90', stripe:'https://buy.stripe.com/3cIfZj6bx5mw2sO0p7fAc0a',
+    nome:'WEINERVILLE arched tee', prezzo:'\u20ac 24,90', stripe:'https://buy.stripe.com/3cIfZj6bx5mw2sO0p7fAc0a',
     ufficiale:true,
-    foto:['atee-capo.webp','atee-indossata.webp','atee-dettaglio.webp'],
+    foto:['weinerville-arched-tee-nuova.webp','atee-indossata.webp','atee-dettaglio.webp'],
     taglie:[
       { nome:'S', venduto:false, stripe:'', misure:[['Lunghezza','76 cm'],['Larghezza','51 cm'],['Manica al collo','40 cm']] },
       { nome:'M', venduto:false, stripe:'', misure:[['Lunghezza','77,5 cm'],['Larghezza','51 cm'],['Manica al collo','44 cm']] },
@@ -951,12 +985,12 @@ const PEZZI = [
     ],
     descrizione:[
       'Tee WEINERVILLE, prima serie ufficiale.',
-      'Nera, vestibilità oversize, con logo WEINERVILLE ad arco e stelle ricamato sul petto ed etichetta WEINERVILLE.',
+      'Nera, vestibilit\u00e0 oversize, con logo WEINERVILLE ad arco e stelle ricamato sul petto ed etichetta WEINERVILLE.',
       'Disponibile nelle taglie S, M e L.'
     ]
   },
   {
-    nome:'Top crop longsleeve reasons', prezzo:'€ 24,90', presto:true,
+    nome:'Top crop longsleeve reasons', prezzo:'\u20ac 24,90', presto:true,
     ufficiale:true,
     foto:['topcrop-capo.webp','topcrop-indossata.webp'],
     taglie:[
@@ -972,7 +1006,7 @@ const PEZZI = [
     ]
   },
   {
-    nome:'Spider tee', prezzo:'€ 24,90', presto:true,
+    nome:'Spider tee', prezzo:'\u20ac 24,90', presto:true,
     ufficiale:true,
     foto:['spider-capo.webp','spider-indossata.webp'],
     taglie:[
@@ -983,12 +1017,12 @@ const PEZZI = [
     descrizione:[
       'Cropped oversized tee WEINERVILLE, linea streetwear moderna.',
       'Colore nero, con grafica arancione sul petto ed etichetta WEINERVILLE.',
-      '100% cotone, grammatura 200 g/m².',
+      '100% cotone, grammatura 200 g/m\u00b2.',
       'Disponibile nelle taglie S, M e L.'
     ]
   },
   {
-    nome:'Fluffy hoody metal', prezzo:'€ 24,90', presto:true,
+    nome:'Fluffy hoody metal', prezzo:'\u20ac 24,90', presto:true,
     ufficiale:true,
     foto:['hoody-capo.webp','hoody-indossata.webp'],
     taglie:[
@@ -998,15 +1032,15 @@ const PEZZI = [
     ],
     descrizione:[
       'Felpa WEINERVILLE nera, con logo viola sul petto ed etichetta WEINERVILLE.',
-      'Il design curato nei dettagli garantisce una vestibilità comoda, ideale sia da portare a strati sia da sola.',
-      '70% cotone, 30% poliestere, grammatura 330 g/m².',
+      'Il design curato nei dettagli garantisce una vestibilit\u00e0 comoda, ideale sia da portare a strati sia da sola.',
+      '70% cotone, 30% poliestere, grammatura 330 g/m\u00b2.',
       'Disponibile nelle taglie S, M e L.'
     ]
   },
   {
-    nome:'Tee nicotine time', prezzo:'€ 24,90', presto:true,
+    nome:'Tee nicotine time', prezzo:'\u20ac 24,90', presto:true,
     ufficiale:true,
-    foto:['nicotine-capo.webp','nicotine-indossata.webp'],
+    foto:['nicotine-time-tee-nuova.webp','nicotine-indossata.webp'],
     taglie:[
       { nome:'S', venduto:false, stripe:'', misure:[] },
       { nome:'M', venduto:false, stripe:'', misure:[] },
@@ -1014,8 +1048,8 @@ const PEZZI = [
     ],
     descrizione:[
       'Cropped oversized tee WEINERVILLE, linea streetwear moderna.',
-      'Colore bianco, con grafica “Nicotine time” sul petto ed etichetta WEINERVILLE.',
-      '100% cotone, grammatura 200 g/m².',
+      'Colore bianco, con grafica \u201cNicotine time\u201d sul petto ed etichetta WEINERVILLE.',
+      '100% cotone, grammatura 200 g/m\u00b2.',
       'Disponibile nelle taglie S, M e L.'
     ]
   }
@@ -1024,12 +1058,14 @@ const SPEDIZIONE = [['Spedizione','Calcolata al checkout in base al paese'],['Zo
                     ['Tracking','via email'],['Resi','entro 14 giorni'],['Rimborso','completo']];
 const EMAIL = 'weinervillestore@gmail.com';
 
-/* ---- CARD ARTICOLO ---- */
+/* ---- CARD ARTICOLO (usata in home e catalogo) ---- */
 const SPRITES = new Map();
 function spriteDi(p){
   if (!SPRITES.has(p)) SPRITES.set(p, new Sprite3D(p.grafica));
   return SPRITES.get(p);
 }
+/* link di acquisto: se la taglia ha un suo link Stripe lo uso, altrimenti la taglia viaggia
+   nel link come "riferimento cliente" (compare nei dettagli del pagamento su Stripe) */
 function linkAcquisto(p){
   if (!p.taglie) return p.stripe;
   const t = p.taglie.find(x => x.nome === tagliaScelta);
@@ -1090,6 +1126,7 @@ function creaCard(i, soloFoto){
     const sp = spriteDi(p);
     ROTANTI.push({sprite: sp, ctx: cv.getContext('2d'), ultimo: -1, visibile: false, inSchermata: !!cv.closest('.schermata')});
     inVista.observe(cv);
+    // carico i fotogrammi solo dopo l'ingresso e quando la card e' in vista, uno sprite alla volta
     new IntersectionObserver((e, obs) => {
       if (e.some(x => x.isIntersecting)){ obs.disconnect(); CODA_SPRITE.push(sp); avanzaCoda(); }
     }, {rootMargin:'200px'}).observe(art);
@@ -1101,9 +1138,35 @@ function creaCard(i, soloFoto){
 }
 const homeGriglia = document.getElementById('home-griglia');
 PEZZI.slice(0, 2).forEach((_, i) => homeGriglia.appendChild(creaCard(i)));
-const catGriglia = document.getElementById('catalogo-griglia');
+const catalogoSezioni = document.getElementById('catalogo-sezioni');
 const isOfficial = p => p.ufficiale || /weinerville/i.test(p.nome);
-const CARD_CAT = PEZZI.map((p, i) => { const c = creaCard(i, true); c.dataset.tipo = isOfficial(p) ? 'official' : 'custom'; c.dataset.nome = p.nome.toLowerCase(); catGriglia.appendChild(c); return c; });
+const categorieShop = [
+  {nome:'Tees', prodotti:['Spider tee','Tee nicotine time','WEINERVILLE arched tee','Top crop longsleeve reasons','WEINERVILLE tee','Tee Champion sigil custom','Polo Levi’s affliction custom']},
+  {nome:'Hoods', prodotti:['Fluffy hoody metal','Tribal long sleeve WEINERVILLE']},
+  {nome:'Denim', prodotti:['Jeans tribal love Cache Cache custom']}
+];
+const CARD_CAT = [];
+const SEZIONI_CAT = [];
+categorieShop.forEach(cat => {
+  const sezione = document.createElement('section');
+  sezione.className = 'catalogo-sezione';
+  const titolo = document.createElement('button');
+  titolo.type = 'button'; titolo.className = 'catalogo-sezione-titolo';
+  titolo.innerHTML = '<span class="catalogo-sezione-freccia">&gt;</span><span>' + cat.nome + '</span>';
+  const griglia = document.createElement('div'); griglia.className = 'griglia';
+  titolo.addEventListener('click', () => sezione.classList.toggle('chiusa'));
+  sezione.append(titolo, griglia); catalogoSezioni.appendChild(sezione);
+  SEZIONI_CAT.push({sezione, griglia, cards:[]});
+  cat.prodotti.forEach(nome => {
+    const i = PEZZI.findIndex(p => p.nome.toLowerCase() === nome.toLowerCase());
+    if (i < 0) return;
+    const p = PEZZI[i], c = creaCard(i, true);
+    c.dataset.tipo = isOfficial(p) ? 'official' : 'custom';
+    c.dataset.nome = p.nome.toLowerCase();
+    griglia.appendChild(c); CARD_CAT.push(c);
+    SEZIONI_CAT[SEZIONI_CAT.length-1].cards.push(c);
+  });
+});
 let filtroAttivo = 'tutti';
 function filtraCatalogo(){
   const q = document.getElementById('cerca-input').value.trim().toLowerCase();
@@ -1111,6 +1174,10 @@ function filtraCatalogo(){
   CARD_CAT.forEach(c => {
     const ok = (filtroAttivo === 'tutti' || c.dataset.tipo === filtroAttivo) && (!q || c.dataset.nome.includes(q));
     c.style.display = ok ? '' : 'none'; if (ok) n++;
+  });
+  SEZIONI_CAT.forEach(gr => {
+    const visibili = gr.cards.some(c => c.style.display !== 'none');
+    gr.sezione.style.display = visibili ? '' : 'none';
   });
   document.getElementById('catalogo-vuoto').classList.toggle('on', n === 0);
 }
@@ -1128,7 +1195,7 @@ document.getElementById('btn-cerca').addEventListener('click', () => {
 });
 document.getElementById('cerca-input').addEventListener('input', filtraCatalogo);
 
-/* ---- CARRELLO ---- */
+/* ---- CARRELLO (semplice: lista salvata sul telefono, ogni pezzo si paga col suo link) ---- */
 let CARRELLO = [];
 try { CARRELLO = JSON.parse(localStorage.getItem('wv-carrello') || '[]'); } catch(e) { CARRELLO = []; }
 function salvaCarrello(){ try { localStorage.setItem('wv-carrello', JSON.stringify(CARRELLO)); } catch(e) {} aggiornaConta(); }
@@ -1138,7 +1205,7 @@ function aggiungiAlCarrello(i, taglia){
   CARRELLO.push({i, taglia: taglia || null});
   salvaCarrello();
   const b = document.getElementById('scheda-carrello');
-  b.querySelector('span').textContent = 'Aggiunto ✓';
+  b.querySelector('span').textContent = 'Aggiunto \u2713';
   setTimeout(() => { b.querySelector('span').textContent = 'Aggiungi al carrello'; }, 1400);
 }
 function linkVoce(v){
@@ -1152,7 +1219,7 @@ function linkVoce(v){
 function disegnaCarrello(){
   const box = document.getElementById('carrello-corpo');
   box.innerHTML = '<div class="carrello-titolo">Carrello</div>';
-  if (!CARRELLO.length){ box.innerHTML += '<div class="carrello-vuoto">Il carrello è vuoto.</div>'; return; }
+  if (!CARRELLO.length){ box.innerHTML += '<div class="carrello-vuoto">Il carrello \u00e8 vuoto.</div>'; return; }
   let tot = 0;
   CARRELLO.forEach((v, k) => {
     const p = PEZZI[v.i]; tot += prezzoNum(p);
@@ -1164,14 +1231,14 @@ function disegnaCarrello(){
     voce.querySelector('.via').addEventListener('click', () => { CARRELLO.splice(k, 1); salvaCarrello(); disegnaCarrello(); });
     box.appendChild(voce);
   });
-  box.innerHTML += '<div class="carrello-tot"><span>Totale</span><span>€ ' + tot.toFixed(2).replace('.', ',') + '</span></div>' +
-                   '<div class="carrello-nota">Ogni pezzo è unico e si paga con il suo link sicuro Stripe: premi Acquista su ciascun articolo.</div>';
+  box.innerHTML += '<div class="carrello-tot"><span>Totale</span><span>\u20ac ' + tot.toFixed(2).replace('.', ',') + '</span></div>' +
+                   '<div class="carrello-nota">Ogni pezzo \u00e8 unico e si paga con il suo link sicuro Stripe: premi Acquista su ciascun articolo.</div>';
 }
 document.getElementById('btn-carrello').addEventListener('click', () => { disegnaCarrello(); document.getElementById('carrello').scrollTop = 0; apriSchermata('carrello'); });
 document.getElementById('scheda-carrello').addEventListener('click', () => aggiungiAlCarrello(pezzoAperto, tagliaScelta));
 aggiornaConta();
 
-/* ---- SCHERMATE ---- */
+/* ---- SCHERMATE (catalogo, scheda) ---- */
 function apriSchermata(id){
   document.getElementById(id).classList.add('aperta');
   document.body.classList.add('bloccato');
@@ -1225,11 +1292,7 @@ function apriScheda(i){
     compra.querySelector('span').textContent = 'Acquista'; compra.classList.remove('venduto');
   } else {
     const oggetto = encodeURIComponent('Ordine ' + p.nome + ' - WEINERVILLE');
-    const corpo = encodeURIComponent('Ciao! Vorrei ordinare il ' + p.nome + ' (' + p.prezzo.replace('€','EUR') + ').
-
-Nome e cognome:
-Indirizzo di spedizione:
-Telefono:');
+    const corpo = encodeURIComponent('Ciao! Vorrei ordinare il ' + p.nome + ' (' + p.prezzo.replace('\u20ac','EUR') + ').\n\nNome e cognome:\nIndirizzo di spedizione:\nTelefono:');
     compra.href = 'mailto:' + EMAIL + '?subject=' + oggetto + '&body=' + corpo; compra.removeAttribute('target');
     compra.querySelector('span').textContent = 'Ordina via email'; compra.classList.remove('venduto');
   }
@@ -1271,9 +1334,9 @@ function apriPopup(tipo){
   } else if (tipo === 'misure'){
     titolo = 'Tabella misure';
     const gruppi = p.taglie ? p.taglie : [{nome: p.taglia, misure: p.misure}];
-    html = gruppi.map(g => '<div class="popup-righe"><div class="testa"><span>Taglia</span><span>' + g.nome + (g.venduto ? ' · esaurita' : '') + '</span></div>' +
+    html = gruppi.map(g => '<div class="popup-righe"><div class="testa"><span>Taglia</span><span>' + g.nome + (g.venduto ? ' \u00b7 esaurita' : '') + '</span></div>' +
       (g.misure.length ? g.misure : [['Misure','in arrivo']]).map(r => '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>').join('') + '</div>').join('<div style="height:8px"></div>') +
-      '<a class="popup-nota" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Domanda taglia ' + p.nome) + '">Dubbi sulla taglia? Scrivici →</a>';
+      '<a class="popup-nota" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Domanda taglia ' + p.nome) + '">Dubbi sulla taglia? Scrivici \u2192</a>';
   } else if (tipo === 'spedizione'){
     titolo = 'Spedizione e resi';
     html = righeHTML(SPEDIZIONE) +
