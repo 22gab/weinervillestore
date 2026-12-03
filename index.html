@@ -149,11 +149,14 @@
   .griglia{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .capo{cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .slideshow{
-    position:relative;aspect-ratio:4/5;overflow:hidden;
+    position:relative;
+    aspect-ratio:4/5;
+    overflow:hidden;
     background:transparent;
   }
   .slide{
-    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
     opacity:0;transition:opacity 1s ease;
   }
   .slide.attiva{opacity:1;}
@@ -161,7 +164,7 @@
   .grafica3d img{width:100%;display:block;}
   .grafica3d.larga{width:76%;}
   .grafica-canvas{display:block;}
-  /* Immagini prodotti sempre della stessa dimensione e proporzione nella griglia */
+  /* Tutte le card prodotti hanno ESATTAMENTE la stessa dimensione */
   .slide img.foto{
     width:100%;
     height:100%;
@@ -362,6 +365,17 @@
   .schermata .pallini i.on{background:var(--viola);}
   .schermata .badge-esaurito{background:var(--scuro);color:var(--bianco);}
   .schermata .slide img.foto,.schermata .galleria img,.schermata .galleria video{filter:none;}
+  .schermata .slideshow{
+    background:#f0f0f2;
+    border-radius:8px;
+  }
+  /* nello shop le immagini riempiono tutta la card in modo identico */
+  .schermata .slide img.foto{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+  }
   .schermata img.ombra{filter:drop-shadow(0 2px 6px rgba(13,10,18,.22));}
   .schermata .taglie button{background:#FFFFFF;color:var(--scuro);border:1px solid rgba(13,10,18,.45);}
   .schermata .taglie button.on{background:var(--scuro);color:var(--bianco);border-color:var(--scuro);}
