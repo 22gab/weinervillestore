@@ -1024,14 +1024,14 @@ const PEZZI = [
     foto:['tribal-long-sleeve-nuova.webp','felpa-indossata-1.webp','felpa-video.mp4'],
     taglie:[
       { nome:'S', venduto:false, stripe:'https://buy.stripe.com/6oUeVf0Rd8yI6J44FnfAc0b', misure:[['Lunghezza','62 cm'],['Larghezza','58 cm'],['Manica al collo','78 cm']] },
-      { nome:'M', venduto:true, stripe:'', misure:[['Lunghezza','64 cm'],['Larghezza','59 cm'],['Manica al collo','80 cm']] },
-      { nome:'L', venduto:true, stripe:'', misure:[['Lunghezza','65 cm'],['Larghezza','63 cm'],['Manica al collo','81 cm']] }
+      { nome:'M', venduto:false, stripe:'https://buy.stripe.com/4gM00l7fB7uEebw2xffAc0c', misure:[['Lunghezza','64 cm'],['Larghezza','59 cm'],['Manica al collo','80 cm']] },
+      { nome:'L', venduto:false, stripe:'https://buy.stripe.com/00w00l2Zl02c1oK8VDfAc0d', misure:[['Lunghezza','65 cm'],['Larghezza','63 cm'],['Manica al collo','81 cm']] }
     ],
     descrizione:[
       'Felpa WEINERVILLE, prima serie ufficiale.',
       'Nera, girocollo, con grafica tribal a cuore ricamata sul petto ed etichetta WEINERVILLE.',
       '100% cotone.',
-      'Disponibile al momento nella taglia S.'
+      'Disponibile nelle taglie S, M e L.'
     ]
   },
   {
@@ -1350,7 +1350,7 @@ function apriScheda(i){
         e.stopPropagation(); if (t.venduto) return;
         tagliaScelta = t.nome;
         boxT.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.textContent === t.nome));
-        if (p.stripe) compra.href = linkAcquisto(p);
+        if (p.nome === PRODOTTO_TRIBAL) { const scelta = p.taglie.find(x => x.nome === tagliaScelta); compra.href = scelta && scelta.stripe ? scelta.stripe : '#'; }
       });
       boxT.appendChild(b);
     });
@@ -1362,11 +1362,11 @@ function apriScheda(i){
   if (nonAcq(p)){
     compra.href = '#'; compra.querySelector('span').textContent = etichettaStato(p); compra.classList.add('venduto');
   } else if (p.nome === PRODOTTO_TRIBAL){
-    const tagliaS = p.taglie && p.taglie.find(t => t.nome === 'S');
-    compra.href = (tagliaScelta === 'S' && tagliaS) ? tagliaS.stripe : '#';
+    const tagliaAttiva = p.taglie && p.taglie.find(t => t.nome === tagliaScelta);
+    compra.href = (tagliaAttiva && tagliaAttiva.stripe) ? tagliaAttiva.stripe : '#';
     compra.target = '_blank'; compra.rel = 'noopener';
     compra.querySelector('span').textContent = 'Acquista'; compra.classList.remove('venduto');
-    compra.onclick = e => { if (tagliaScelta !== 'S' || !tagliaS || !tagliaS.stripe) e.preventDefault(); };
+    compra.onclick = e => { const t = p.taglie.find(x => x.nome === tagliaScelta); if (!t || !t.stripe) e.preventDefault(); };
   } else if (p.stripe){
     compra.href = linkAcquisto(p); compra.target = '_blank'; compra.rel = 'noopener';
     compra.querySelector('span').textContent = 'Acquista'; compra.classList.remove('venduto');
