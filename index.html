@@ -173,8 +173,8 @@
   .capo.esaurito .slideshow{opacity:.45;}
   .badge-esaurito{
     position:absolute;top:10px;left:10px;z-index:6;
-    font-family:'Anton',sans-serif;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--scuro);background:var(--chrome);padding:4px 9px;border-radius:4px;
+    font-family:'Anton',sans-serif;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--scuro);background:var(--chrome);padding:2px 6px;border-radius:3px;
   }
   .taglie{display:flex;gap:8px;justify-content:center;margin:2px 0 10px;}
   .taglie button{
@@ -307,6 +307,33 @@
   .barra-shop{padding:6px 12px;}
   .logo-fermo{display:block;width:100%;height:82px;object-fit:contain;margin:0 auto;
     filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));}
+  /* logo centrato nell'header della scheda prodotto = stesso dello Shop Now */
+  #scheda .schermata-testa{
+    display:grid !important;
+    grid-template-columns:48px 1fr 48px;
+    align-items:center;
+    justify-items:center;
+    padding:4px 10px !important;
+    min-height:90px;
+    border-bottom:1px solid rgba(0,0,0,.12);
+    background:#FFFFFF;
+  }
+  #scheda .logo-scheda,
+  #scheda .schermata-testa .logo-fermo{
+    display:block !important;
+    width:100%;
+    max-width:220px;
+    height:82px;
+    object-fit:contain;
+    margin:0 auto;
+    visibility:visible !important;
+    opacity:1 !important;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));
+  }
+  #scheda .schermata-testa .tasto-icona{
+    color:var(--scuro);
+    justify-self:center;
+  }
   .barra-icone{display:flex;gap:6px;justify-content:flex-end;}
   .icona-barra{
     position:relative;width:38px;height:38px;border:none;border-radius:9px;cursor:pointer;
@@ -420,13 +447,14 @@
     flex:none;width:100%;
     height:min(58vh,540px);
     object-fit:contain;
-    object-position:center center;
+    object-position:center top;
     padding:0 1%;
     margin:0;
     scroll-snap-align:center;
     filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));
     background:transparent;
   }
+  #scheda .galleria{margin-top:0;}
   .pallini{display:flex;gap:8px;justify-content:center;padding:4px 0 0;}
   .pallini i{width:7px;height:7px;border-radius:50%;background:var(--chrome);opacity:.3;transition:opacity .2s;}
   .pallini i.on{opacity:1;background:var(--viola-chiaro);}
@@ -597,7 +625,7 @@
 <div class="schermata" id="scheda" role="dialog" aria-modal="true">
   <div class="schermata-testa">
     <button class="tasto-icona" data-chiudi="scheda" aria-label="Chiudi">&larr;</button>
-    <span></span>
+    <img class="logo-fermo logo-scheda" src="logo-fermo.webp?v=45" alt="WEINERVILLE">
     <button class="tasto-icona" data-chiudi="scheda" aria-label="Chiudi">&#10005;</button>
   </div>
   <div class="galleria" id="scheda-galleria"></div>
