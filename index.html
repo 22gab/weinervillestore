@@ -1023,7 +1023,7 @@ const PEZZI = [
     ufficiale:true,
     foto:['tribal-long-sleeve-nuova.webp','felpa-indossata-1.webp','felpa-video.mp4'],
     taglie:[
-      { nome:'S', venduto:false, stripe:'', misure:[['Lunghezza','62 cm'],['Larghezza','58 cm'],['Manica al collo','78 cm']] },
+      { nome:'S', venduto:false, stripe:'https://buy.stripe.com/6oUeVf0Rd8yI6J44FnfAc0b', misure:[['Lunghezza','62 cm'],['Larghezza','58 cm'],['Manica al collo','78 cm']] },
       { nome:'M', venduto:true, stripe:'', misure:[['Lunghezza','64 cm'],['Larghezza','59 cm'],['Manica al collo','80 cm']] },
       { nome:'L', venduto:true, stripe:'', misure:[['Lunghezza','65 cm'],['Larghezza','63 cm'],['Manica al collo','81 cm']] }
     ],
@@ -1282,12 +1282,11 @@ function aggiungiAlCarrello(i, taglia){
   if (b){ b.querySelector('span').textContent = 'Aggiunto ✓'; setTimeout(() => { b.querySelector('span').textContent = 'Aggiungi al carrello'; }, 1400); }
 }
 function linkVoce(v){
-  const p = PEZZI[v.i]; if (!p || !p.stripe || eTribaleS(v)) return '';
+  const p = PEZZI[v.i]; if (!p) return '';
   const t = p.taglie && p.taglie.find(x => x.nome === v.taglia);
   if (t && t.stripe) return t.stripe;
-  if (!p.taglie) return p.stripe;
-  const rif = (p.nome + ' taglia ' + (v.taglia || '')).replace(/[^A-Za-z0-9 _-]/g, '').trim().replace(/\s+/g, '-');
-  return p.stripe + (p.stripe.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(rif);
+  if (p.stripe) return p.stripe;
+  return '';
 }
 function disegnaCarrello(){
   const box = document.getElementById('carrello-corpo');
@@ -1305,36 +1304,9 @@ function disegnaCarrello(){
     box.appendChild(voce);
   });
   box.insertAdjacentHTML('beforeend', '<div class="carrello-tot"><span>Totale prodotti</span><span>€ ' + tot.toFixed(2).replace('.', ',') + '</span></div>');
-  const soloTribalS = CARRELLO.length > 0 && CARRELLO.every(eTribaleS);
-  if (soloTribalS){
-    box.insertAdjacentHTML('beforeend', '<div class="checkout-box"><label for="paese-spedizione">Paese di spedizione</label><select id="paese-spedizione"><option value="">Seleziona il Paese</option><option value="AT">Austria</option><option value="BE">Belgio</option><option value="BG">Bulgaria</option><option value="HR">Croazia</option><option value="CY">Cipro</option><option value="CZ">Repubblica Ceca</option><option value="DK">Danimarca</option><option value="EE">Estonia</option><option value="FI">Finlandia</option><option value="FR">Francia</option><option value="DE">Germania</option><option value="GR">Grecia</option><option value="HU">Ungheria</option><option value="IE">Irlanda</option><option value="IT">Italia</option><option value="LV">Lettonia</option><option value="LT">Lituania</option><option value="LU">Lussemburgo</option><option value="MT">Malta</option><option value="NL">Paesi Bassi</option><option value="PL">Polonia</option><option value="PT">Portogallo</option><option value="RO">Romania</option><option value="SK">Slovacchia</option><option value="SI">Slovenia</option><option value="ES">Spagna</option><option value="SE">Svezia</option></select><small id="riepilogo-spedizione">Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.</small><div class="checkout-riepilogo"><div><span>Spedizione</span><strong id="costo-spedizione">Seleziona il Paese</strong></div><div class="checkout-totale"><span>Totale da pagare</span><strong id="totale-checkout">—</strong></div></div><button class="chrome" id="checkout-tribal" type="button"><span>Procedi al pagamento</span></button><div class="checkout-errore" id="checkout-errore" aria-live="polite"></div></div>');
-    const select = document.getElementById('paese-spedizione');
-    select.addEventListener('change', () => {
-      const it = select.value === 'IT';
-      const shipping = select.value ? (it ? 5.90 : 9.90) : null;
-      const euro = n => '€ ' + n.toFixed(2).replace('.', ',');
-      document.getElementById('riepilogo-spedizione').textContent = select.value ? ('Spedizione: ' + (it ? '5,90 €' : '9,90 €') + ' · Consegna: 5–7 giorni lavorativi.') : 'Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.';
-      document.getElementById('costo-spedizione').textContent = shipping === null ? 'Seleziona il Paese' : euro(shipping);
-      document.getElementById('totale-checkout').textContent = shipping === null ? '—' : euro(tot + shipping);
-    });
-    document.getElementById('checkout-tribal').addEventListener('click', avviaCheckoutTribal);
-  } else {
-    box.insertAdjacentHTML('beforeend', '<div class="carrello-nota">Per gli altri articoli, al momento restano disponibili i rispettivi link di acquisto.</div>');
-  }
+  box.insertAdjacentHTML('beforeend', '<div class="carrello-nota">Pagamento sicuro tramite Stripe.</div>');
 }
-async function avviaCheckoutTribal(){
-  const paese = document.getElementById('paese-spedizione').value;
-  const errore = document.getElementById('checkout-errore');
-  if (!paese){ errore.textContent = 'Seleziona prima il Paese di spedizione.'; return; }
-  const bottone = document.getElementById('checkout-tribal');
-  bottone.disabled = true; bottone.querySelector('span').textContent = 'Apertura pagamento…'; errore.textContent = '';
-  try {
-    const response = await fetch('/api/create-checkout-session', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({product:'tribal-s', country:paese, quantity:CARRELLO.length})});
-    const data = await response.json();
-    if (!response.ok || !data.url) throw new Error(data.error || 'Non è stato possibile avviare il pagamento.');
-    window.location.href = data.url;
-  } catch(err){ errore.textContent = err.message || 'Errore di connessione. Riprova.'; bottone.disabled = false; bottone.querySelector('span').textContent = 'Procedi al pagamento'; }
-}
+
 document.getElementById('btn-carrello').addEventListener('click', () => { disegnaCarrello(); document.getElementById('carrello').scrollTop = 0; apriSchermata('carrello'); });
 document.getElementById('scheda-carrello').addEventListener('click', () => aggiungiAlCarrello(pezzoAperto, tagliaScelta));
 aggiornaConta();
@@ -1390,8 +1362,11 @@ function apriScheda(i){
   if (nonAcq(p)){
     compra.href = '#'; compra.querySelector('span').textContent = etichettaStato(p); compra.classList.add('venduto');
   } else if (p.nome === PRODOTTO_TRIBAL){
-    compra.href = '#'; compra.removeAttribute('target'); compra.querySelector('span').textContent = 'Acquista'; compra.classList.remove('venduto');
-    compra.onclick = e => { e.preventDefault(); if (tagliaScelta !== 'S') return; aggiungiAlCarrello(i, tagliaScelta); disegnaCarrello(); chiudiSchermata('scheda'); apriSchermata('carrello'); };
+    const tagliaS = p.taglie && p.taglie.find(t => t.nome === 'S');
+    compra.href = (tagliaScelta === 'S' && tagliaS) ? tagliaS.stripe : '#';
+    compra.target = '_blank'; compra.rel = 'noopener';
+    compra.querySelector('span').textContent = 'Acquista'; compra.classList.remove('venduto');
+    compra.onclick = e => { if (tagliaScelta !== 'S' || !tagliaS || !tagliaS.stripe) e.preventDefault(); };
   } else if (p.stripe){
     compra.href = linkAcquisto(p); compra.target = '_blank'; compra.rel = 'noopener';
     compra.querySelector('span').textContent = 'Acquista'; compra.classList.remove('venduto');
