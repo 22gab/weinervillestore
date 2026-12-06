@@ -1301,10 +1301,10 @@ function disegnaCarrello(){
     voce.querySelector('.via').addEventListener('click', () => { CARRELLO.splice(k, 1); salvaCarrello(); disegnaCarrello(); });
     box.appendChild(voce);
   });
-  box.innerHTML += '<div class="carrello-tot"><span>Totale prodotti</span><span>€ ' + tot.toFixed(2).replace('.', ',') + '</span></div>';
+  box.insertAdjacentHTML('beforeend', '<div class="carrello-tot"><span>Totale prodotti</span><span>€ ' + tot.toFixed(2).replace('.', ',') + '</span></div>');
   const soloTribalS = CARRELLO.length > 0 && CARRELLO.every(eTribaleS);
   if (soloTribalS){
-    box.innerHTML += '<div class="checkout-box"><label for="paese-spedizione">Paese di spedizione</label><select id="paese-spedizione"><option value="">Seleziona il Paese</option><option value="AT">Austria</option><option value="BE">Belgio</option><option value="BG">Bulgaria</option><option value="HR">Croazia</option><option value="CY">Cipro</option><option value="CZ">Repubblica Ceca</option><option value="DK">Danimarca</option><option value="EE">Estonia</option><option value="FI">Finlandia</option><option value="FR">Francia</option><option value="DE">Germania</option><option value="GR">Grecia</option><option value="HU">Ungheria</option><option value="IE">Irlanda</option><option value="IT">Italia</option><option value="LV">Lettonia</option><option value="LT">Lituania</option><option value="LU">Lussemburgo</option><option value="MT">Malta</option><option value="NL">Paesi Bassi</option><option value="PL">Polonia</option><option value="PT">Portogallo</option><option value="RO">Romania</option><option value="SK">Slovacchia</option><option value="SI">Slovenia</option><option value="ES">Spagna</option><option value="SE">Svezia</option></select><small id="riepilogo-spedizione">Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.</small><button class="chrome" id="checkout-tribal" type="button"><span>Procedi al pagamento</span></button><div class="checkout-errore" id="checkout-errore" aria-live="polite"></div></div>';
+    box.insertAdjacentHTML('beforeend', '<div class="checkout-box"><label for="paese-spedizione">Paese di spedizione</label><select id="paese-spedizione"><option value="">Seleziona il Paese</option><option value="AT">Austria</option><option value="BE">Belgio</option><option value="BG">Bulgaria</option><option value="HR">Croazia</option><option value="CY">Cipro</option><option value="CZ">Repubblica Ceca</option><option value="DK">Danimarca</option><option value="EE">Estonia</option><option value="FI">Finlandia</option><option value="FR">Francia</option><option value="DE">Germania</option><option value="GR">Grecia</option><option value="HU">Ungheria</option><option value="IE">Irlanda</option><option value="IT">Italia</option><option value="LV">Lettonia</option><option value="LT">Lituania</option><option value="LU">Lussemburgo</option><option value="MT">Malta</option><option value="NL">Paesi Bassi</option><option value="PL">Polonia</option><option value="PT">Portogallo</option><option value="RO">Romania</option><option value="SK">Slovacchia</option><option value="SI">Slovenia</option><option value="ES">Spagna</option><option value="SE">Svezia</option></select><small id="riepilogo-spedizione">Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.</small><button class="chrome" id="checkout-tribal" type="button"><span>Procedi al pagamento</span></button><div class="checkout-errore" id="checkout-errore" aria-live="polite"></div></div>');
     const select = document.getElementById('paese-spedizione');
     select.addEventListener('change', () => {
       const it = select.value === 'IT';
@@ -1312,7 +1312,7 @@ function disegnaCarrello(){
     });
     document.getElementById('checkout-tribal').addEventListener('click', avviaCheckoutTribal);
   } else {
-    box.innerHTML += '<div class="carrello-nota">Per gli altri articoli, al momento restano disponibili i rispettivi link di acquisto.</div>';
+    box.insertAdjacentHTML('beforeend', '<div class="carrello-nota">Per gli altri articoli, al momento restano disponibili i rispettivi link di acquisto.</div>');
   }
 }
 async function avviaCheckoutTribal(){
