@@ -192,7 +192,7 @@
   .sezione-sotto{text-align:center;font-size:.62rem;color:var(--chrome);opacity:.7;margin-bottom:14px;}
   .capo-info{
     display:flex;flex-direction:column;gap:1px;
-    padding:4px 4px 0;pointer-events:none;
+    padding:2px 4px 0;margin-top:-2px;pointer-events:none;
   }
   .capo-nome{font-family:'Anton',sans-serif;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--chrome);line-height:1.2;}
   .capo-prezzo{font-size:.66rem;font-weight:700;color:var(--bianco);}
@@ -416,16 +416,16 @@
   /* ---- SCHEDA PRODOTTO ---- */
   .galleria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
   .galleria::-webkit-scrollbar{display:none;}
-  .galleria img,.galleria video{flex:none;width:100%;height:min(42vh,380px);object-fit:contain;padding:1% 4%;scroll-snap-align:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));background:transparent;}
-  .pallini{display:flex;gap:8px;justify-content:center;padding:6px 0 2px;}
+  .galleria img,.galleria video{flex:none;width:100%;height:min(50vh,460px);object-fit:contain;padding:0 3%;scroll-snap-align:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));background:transparent;}
+  .pallini{display:flex;gap:8px;justify-content:center;padding:4px 0 0;}
   .pallini i{width:7px;height:7px;border-radius:50%;background:var(--chrome);opacity:.3;transition:opacity .2s;}
   .pallini i.on{opacity:1;background:var(--viola-chiaro);}
-  .scheda-corpo{padding:4px 22px 28px;max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px;}
+  .scheda-corpo{padding:2px 22px 24px;max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:8px;}
   .scheda-riga1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
-  .scheda-nome{font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase;color:var(--chrome);}
-  .scheda-prezzo{font-size:1.2rem;font-weight:700;color:var(--viola-chiaro);white-space:nowrap;}
-  .tasti3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-  .tasti3 .chrome > span{height:42px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-size:.56rem;}
+  .scheda-nome{font-family:'Anton',sans-serif;font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase;color:var(--chrome);}
+  .scheda-prezzo{font-size:1.1rem;font-weight:700;color:var(--viola-chiaro);white-space:nowrap;}
+  .tasti3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .tasti3 .chrome > span{height:38px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-size:.56rem;}
   .compra{padding:3px;}
   .compra.venduto{pointer-events:none;opacity:.55;}
   .compra.venduto > span{background:#2a2236;color:var(--chrome);}
