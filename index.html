@@ -1047,13 +1047,13 @@ const PEZZI = [
     ]
   },
   {
-    nome:'WEINERVILLE arched tee', prezzo:'\u20ac 24,90', stripe:'https://buy.stripe.com/3cIfZj6bx5mw2sO0p7fAc0a',
+    nome:'WEINERVILLE arched tee', prezzo:'\u20ac 24,90', stripe:'',
     ufficiale:true,
     foto:['weinerville-arched-tee-nuova.webp','atee-indossata.webp','atee-dettaglio.webp'],
     taglie:[
-      { nome:'S', venduto:false, stripe:'', misure:[['Lunghezza','76 cm'],['Larghezza','51 cm'],['Manica al collo','40 cm']] },
-      { nome:'M', venduto:false, stripe:'', misure:[['Lunghezza','77,5 cm'],['Larghezza','51 cm'],['Manica al collo','44 cm']] },
-      { nome:'L', venduto:false, stripe:'', misure:[['Lunghezza','82 cm'],['Larghezza','58 cm'],['Manica al collo','47 cm']] }
+      { nome:'S', venduto:false, stripe:'https://buy.stripe.com/00w00l2Zl02c1oK8VDfAc0d', misure:[['Lunghezza','76 cm'],['Larghezza','51 cm'],['Manica al collo','40 cm']] },
+      { nome:'M', venduto:false, stripe:'https://buy.stripe.com/9B66oJ0Rd4is8Rc3BjfAc0f', misure:[['Lunghezza','77,5 cm'],['Larghezza','51 cm'],['Manica al collo','44 cm']] },
+      { nome:'L', venduto:false, stripe:'https://buy.stripe.com/9B6bJ31Vh6qAc3o0p7fAc0g', misure:[['Lunghezza','82 cm'],['Larghezza','58 cm'],['Manica al collo','47 cm']] }
     ],
     descrizione:[
       'Tee WEINERVILLE, prima serie ufficiale.',
@@ -1274,6 +1274,7 @@ function salvaCarrello(){ try { localStorage.setItem('wv-carrello', JSON.stringi
 function aggiornaConta(){ const c = document.getElementById('carrello-conta'); c.textContent = CARRELLO.length; c.classList.toggle('on', CARRELLO.length > 0); }
 function prezzoNum(p){ return parseFloat(p.prezzo.replace(/[^0-9,]/g, '').replace(',', '.')) || 0; }
 const PRODOTTO_TRIBAL = 'Tribal long sleeve WEINERVILLE';
+const PRODOTTO_ARCHED = 'WEINERVILLE arched tee';
 function eTribaleS(v){ return PEZZI[v.i] && PEZZI[v.i].nome === PRODOTTO_TRIBAL && v.taglia === 'S'; }
 function aggiungiAlCarrello(i, taglia){
   CARRELLO.push({i, taglia: taglia || null});
@@ -1350,7 +1351,7 @@ function apriScheda(i){
         e.stopPropagation(); if (t.venduto) return;
         tagliaScelta = t.nome;
         boxT.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.textContent === t.nome));
-        if (p.nome === PRODOTTO_TRIBAL) { const scelta = p.taglie.find(x => x.nome === tagliaScelta); compra.href = scelta && scelta.stripe ? scelta.stripe : '#'; }
+        if (p.nome === PRODOTTO_TRIBAL || p.nome === PRODOTTO_ARCHED) { const scelta = p.taglie.find(x => x.nome === tagliaScelta); compra.href = scelta && scelta.stripe ? scelta.stripe : '#'; }
       });
       boxT.appendChild(b);
     });
@@ -1361,7 +1362,7 @@ function apriScheda(i){
   compra.onclick = null;
   if (nonAcq(p)){
     compra.href = '#'; compra.querySelector('span').textContent = etichettaStato(p); compra.classList.add('venduto');
-  } else if (p.nome === PRODOTTO_TRIBAL){
+  } else if (p.nome === PRODOTTO_TRIBAL || p.nome === PRODOTTO_ARCHED){
     const tagliaAttiva = p.taglie && p.taglie.find(t => t.nome === tagliaScelta);
     compra.href = (tagliaAttiva && tagliaAttiva.stripe) ? tagliaAttiva.stripe : '#';
     compra.target = '_blank'; compra.rel = 'noopener';
