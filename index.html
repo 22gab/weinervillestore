@@ -307,14 +307,14 @@
   .barra-shop{padding:6px 12px;}
   .logo-fermo{display:block;width:100%;height:82px;object-fit:contain;margin:0 auto;
     filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));}
-  /* logo centrato nell'header della scheda prodotto = stesso dello Shop Now */
+  /* logo centrato nell'header scheda (ridotto così Acquista resta in vista) */
   #scheda .schermata-testa{
     display:grid !important;
-    grid-template-columns:48px 1fr 48px;
+    grid-template-columns:44px 1fr 44px;
     align-items:center;
     justify-items:center;
-    padding:4px 10px !important;
-    min-height:90px;
+    padding:2px 8px !important;
+    min-height:0;
     border-bottom:1px solid rgba(0,0,0,.12);
     background:#FFFFFF;
   }
@@ -322,8 +322,8 @@
   #scheda .schermata-testa .logo-fermo{
     display:block !important;
     width:100%;
-    max-width:220px;
-    height:82px;
+    max-width:150px;
+    height:44px;
     object-fit:contain;
     margin:0 auto;
     visibility:visible !important;
@@ -333,6 +333,8 @@
   #scheda .schermata-testa .tasto-icona{
     color:var(--scuro);
     justify-self:center;
+    padding:4px 8px;
+    font-size:1.35rem;
   }
   .barra-icone{display:flex;gap:6px;justify-content:flex-end;}
   .icona-barra{
@@ -445,7 +447,7 @@
   .galleria::-webkit-scrollbar{display:none;}
   .galleria img,.galleria video{
     flex:none;width:100%;
-    height:min(58vh,540px);
+    height:min(48vh,440px);
     object-fit:contain;
     object-position:center top;
     padding:0 1%;
