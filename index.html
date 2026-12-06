@@ -109,9 +109,11 @@
   body.overlay-aperto .menu-fisso .menu-btn{display:none !important;}
   .menu-btn i{
     display:block;width:18px;height:2px;
-    background:#C9CCD6; /* stesso colore del contorno chrome / Avvisami */
+    background:#C9CCD6; /* home (sfondo scuro) */
     border-radius:1px;transition:.25s;
   }
+  /* Shop (sfondo bianco): colore del contorno chrome più scuro, ben visibile */
+  .barra-shop .menu-btn i{background:#7b8090;}
   .menu-btn.aperto i:nth-child(1){transform:translateY(7px) rotate(45deg);}
   .menu-btn.aperto i:nth-child(2){opacity:0;}
   .menu-btn.aperto i:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
@@ -134,8 +136,7 @@
   .tendina button:hover,.tendina button:active{background:rgba(0,0,0,.06);color:var(--viola);}
   .tendina .sub{font-size:.62rem;letter-spacing:.02em;text-transform:none;color:var(--scuro);opacity:.55;font-family:'Space Mono',monospace;margin-top:3px;display:block;}
   .tendina-logo{display:block;width:52%;max-width:160px;margin:0 auto 10px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));}
-  .tendina-chiudi{position:absolute;top:12px;right:10px;width:40px;height:40px;padding:0 !important;border:none !important;
-    font-family:'Space Mono',monospace !important;font-size:1.4rem !important;line-height:1;text-align:center !important;color:var(--scuro);background:none;}
+  .tendina-chiudi{display:none !important;}
   #tendina-scrim{position:fixed;inset:0;z-index:610;background:rgba(5,4,8,.6);opacity:0;visibility:hidden;transition:.3s;}
   #tendina-scrim.on{opacity:1;visibility:visible;}
 
@@ -190,8 +191,8 @@
   }
   .sezione-sotto{text-align:center;font-size:.62rem;color:var(--chrome);opacity:.7;margin-bottom:14px;}
   .capo-info{
-    display:flex;flex-direction:column;gap:2px;
-    padding:10px 4px 0;pointer-events:none;
+    display:flex;flex-direction:column;gap:1px;
+    padding:4px 4px 0;pointer-events:none;
   }
   .capo-nome{font-family:'Anton',sans-serif;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--chrome);line-height:1.2;}
   .capo-prezzo{font-size:.66rem;font-weight:700;color:var(--bianco);}
@@ -415,11 +416,11 @@
   /* ---- SCHEDA PRODOTTO ---- */
   .galleria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
   .galleria::-webkit-scrollbar{display:none;}
-  .galleria img,.galleria video{flex:none;width:100%;height:min(62vh,560px);object-fit:contain;padding:1% 4%;scroll-snap-align:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));background:transparent;}
-  .pallini{display:flex;gap:8px;justify-content:center;padding:10px 0 2px;}
+  .galleria img,.galleria video{flex:none;width:100%;height:min(42vh,380px);object-fit:contain;padding:1% 4%;scroll-snap-align:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));background:transparent;}
+  .pallini{display:flex;gap:8px;justify-content:center;padding:6px 0 2px;}
   .pallini i{width:7px;height:7px;border-radius:50%;background:var(--chrome);opacity:.3;transition:opacity .2s;}
   .pallini i.on{opacity:1;background:var(--viola-chiaro);}
-  .scheda-corpo{padding:8px 22px 40px;max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px;}
+  .scheda-corpo{padding:4px 22px 28px;max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px;}
   .scheda-riga1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
   .scheda-nome{font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase;color:var(--chrome);}
   .scheda-prezzo{font-size:1.2rem;font-weight:700;color:var(--viola-chiaro);white-space:nowrap;}
@@ -428,7 +429,7 @@
   .compra{padding:3px;}
   .compra.venduto{pointer-events:none;opacity:.55;}
   .compra.venduto > span{background:#2a2236;color:var(--chrome);}
-  .compra > span{background:var(--viola);color:var(--scuro);font-family:'Anton',sans-serif;font-size:1.15rem;letter-spacing:.16em;padding:15px 8px;}
+  .compra > span{background:var(--viola);color:var(--scuro);font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:.16em;padding:12px 8px;}
   .pagamenti{
     display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
     font-size:.68rem;color:var(--chrome);margin-top:-6px;
