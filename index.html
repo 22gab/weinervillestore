@@ -377,6 +377,13 @@
   .carrello-tot{display:flex;justify-content:space-between;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--scuro);border-top:1px solid rgba(0,0,0,.15);padding-top:12px;}
   .carrello-nota{font-size:.62rem;line-height:1.6;color:var(--scuro);opacity:.65;text-align:center;}
   .carrello-vuoto{text-align:center;font-size:.76rem;color:var(--scuro);opacity:.6;padding:40px 0;}
+  .checkout-box{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid rgba(0,0,0,.18);border-radius:10px;color:var(--scuro);}
+  .checkout-box label{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;}
+  .checkout-box select{width:100%;padding:12px;border:1px solid rgba(0,0,0,.25);border-radius:8px;background:#fff;color:#111;font: .8rem 'Space Mono',monospace;}
+  .checkout-box .chrome{padding:3px;border:0;cursor:pointer;}
+  .checkout-box .chrome span{padding:12px;font-size:.65rem;}
+  .checkout-box small{font-size:.6rem;line-height:1.5;opacity:.7;}
+  .checkout-box .checkout-errore{font-size:.65rem;color:#a21d32;min-height:1em;}
   .scheda-carrello-btn{padding:3px;}
   .scheda-carrello-btn > span{font-size:.62rem;letter-spacing:.14em;padding:11px 8px;}
   .catalogo-conta{
@@ -1009,19 +1016,19 @@ const PEZZI = [
     ]
   },
   {
-    nome:'Tribal long sleeve WEINERVILLE', prezzo:'\u20ac 24,90', stripe:'https://buy.stripe.com/00w14p8jFeX6aZk6NvfAc09',
+    nome:'Tribal long sleeve WEINERVILLE', prezzo:'\u20ac 24,90', stripe:'',
     ufficiale:true,
     foto:['tribal-long-sleeve-nuova.webp','felpa-indossata-1.webp','felpa-video.mp4'],
     taglie:[
       { nome:'S', venduto:false, stripe:'', misure:[['Lunghezza','62 cm'],['Larghezza','58 cm'],['Manica al collo','78 cm']] },
-      { nome:'M', venduto:false, stripe:'', misure:[['Lunghezza','64 cm'],['Larghezza','59 cm'],['Manica al collo','80 cm']] },
-      { nome:'L', venduto:false, stripe:'', misure:[['Lunghezza','65 cm'],['Larghezza','63 cm'],['Manica al collo','81 cm']] }
+      { nome:'M', venduto:true, stripe:'', misure:[['Lunghezza','64 cm'],['Larghezza','59 cm'],['Manica al collo','80 cm']] },
+      { nome:'L', venduto:true, stripe:'', misure:[['Lunghezza','65 cm'],['Larghezza','63 cm'],['Manica al collo','81 cm']] }
     ],
     descrizione:[
       'Felpa WEINERVILLE, prima serie ufficiale.',
       'Nera, girocollo, con grafica tribal a cuore ricamata sul petto ed etichetta WEINERVILLE.',
       '100% cotone.',
-      'Disponibile nelle taglie S, M e L.'
+      'Disponibile al momento nella taglia S.'
     ]
   },
   {
@@ -1116,7 +1123,7 @@ const PEZZI = [
     ]
   }
 ];
-const SPEDIZIONE = [['Spedizione','Calcolata al checkout in base al paese'],['Zone','Italia ed Europa'],['Tempi','2-4 giorni in Italia, 5-10 in Europa'],['Corriere','tracciato'],
+const SPEDIZIONE = [['Spedizione','Italia 5,90 € · UE 9,90 €'],['Zone','Italia e altri 26 Paesi UE'],['Tempi','5-7 giorni lavorativi'],['Corriere','tracciato'],
                     ['Tracking','via email'],['Resi','entro 14 giorni'],['Rimborso','completo']];
 const EMAIL = 'weinervillestore@gmail.com';
 
@@ -1257,21 +1264,22 @@ document.getElementById('btn-cerca').addEventListener('click', () => {
 });
 document.getElementById('cerca-input').addEventListener('input', filtraCatalogo);
 
-/* ---- CARRELLO (semplice: lista salvata sul telefono, ogni pezzo si paga col suo link) ---- */
+/* ---- CARRELLO ---- */
 let CARRELLO = [];
 try { CARRELLO = JSON.parse(localStorage.getItem('wv-carrello') || '[]'); } catch(e) { CARRELLO = []; }
 function salvaCarrello(){ try { localStorage.setItem('wv-carrello', JSON.stringify(CARRELLO)); } catch(e) {} aggiornaConta(); }
 function aggiornaConta(){ const c = document.getElementById('carrello-conta'); c.textContent = CARRELLO.length; c.classList.toggle('on', CARRELLO.length > 0); }
 function prezzoNum(p){ return parseFloat(p.prezzo.replace(/[^0-9,]/g, '').replace(',', '.')) || 0; }
+const PRODOTTO_TRIBAL = 'Tribal long sleeve WEINERVILLE';
+function eTribaleS(v){ return PEZZI[v.i] && PEZZI[v.i].nome === PRODOTTO_TRIBAL && v.taglia === 'S'; }
 function aggiungiAlCarrello(i, taglia){
   CARRELLO.push({i, taglia: taglia || null});
   salvaCarrello();
   const b = document.getElementById('scheda-carrello');
-  b.querySelector('span').textContent = 'Aggiunto \u2713';
-  setTimeout(() => { b.querySelector('span').textContent = 'Aggiungi al carrello'; }, 1400);
+  if (b){ b.querySelector('span').textContent = 'Aggiunto ✓'; setTimeout(() => { b.querySelector('span').textContent = 'Aggiungi al carrello'; }, 1400); }
 }
 function linkVoce(v){
-  const p = PEZZI[v.i]; if (!p.stripe) return '';
+  const p = PEZZI[v.i]; if (!p || !p.stripe || eTribaleS(v)) return '';
   const t = p.taglie && p.taglie.find(x => x.nome === v.taglia);
   if (t && t.stripe) return t.stripe;
   if (!p.taglie) return p.stripe;
@@ -1281,10 +1289,10 @@ function linkVoce(v){
 function disegnaCarrello(){
   const box = document.getElementById('carrello-corpo');
   box.innerHTML = '<div class="carrello-titolo">Carrello</div>';
-  if (!CARRELLO.length){ box.innerHTML += '<div class="carrello-vuoto">Il carrello \u00e8 vuoto.</div>'; return; }
+  if (!CARRELLO.length){ box.innerHTML += '<div class="carrello-vuoto">Il carrello è vuoto.</div>'; return; }
   let tot = 0;
   CARRELLO.forEach((v, k) => {
-    const p = PEZZI[v.i]; tot += prezzoNum(p);
+    const p = PEZZI[v.i]; if (!p) return; tot += prezzoNum(p);
     const link = linkVoce(v);
     const voce = document.createElement('div'); voce.className = 'carrello-voce';
     voce.innerHTML = '<img src="' + copertina(p) + V + '" alt="">' +
@@ -1293,8 +1301,32 @@ function disegnaCarrello(){
     voce.querySelector('.via').addEventListener('click', () => { CARRELLO.splice(k, 1); salvaCarrello(); disegnaCarrello(); });
     box.appendChild(voce);
   });
-  box.innerHTML += '<div class="carrello-tot"><span>Totale</span><span>\u20ac ' + tot.toFixed(2).replace('.', ',') + '</span></div>' +
-                   '<div class="carrello-nota">Ogni pezzo \u00e8 unico e si paga con il suo link sicuro Stripe: premi Acquista su ciascun articolo.</div>';
+  box.innerHTML += '<div class="carrello-tot"><span>Totale prodotti</span><span>€ ' + tot.toFixed(2).replace('.', ',') + '</span></div>';
+  const soloTribalS = CARRELLO.length > 0 && CARRELLO.every(eTribaleS);
+  if (soloTribalS){
+    box.innerHTML += '<div class="checkout-box"><label for="paese-spedizione">Paese di spedizione</label><select id="paese-spedizione"><option value="">Seleziona il Paese</option><option value="AT">Austria</option><option value="BE">Belgio</option><option value="BG">Bulgaria</option><option value="HR">Croazia</option><option value="CY">Cipro</option><option value="CZ">Repubblica Ceca</option><option value="DK">Danimarca</option><option value="EE">Estonia</option><option value="FI">Finlandia</option><option value="FR">Francia</option><option value="DE">Germania</option><option value="GR">Grecia</option><option value="HU">Ungheria</option><option value="IE">Irlanda</option><option value="IT">Italia</option><option value="LV">Lettonia</option><option value="LT">Lituania</option><option value="LU">Lussemburgo</option><option value="MT">Malta</option><option value="NL">Paesi Bassi</option><option value="PL">Polonia</option><option value="PT">Portogallo</option><option value="RO">Romania</option><option value="SK">Slovacchia</option><option value="SI">Slovenia</option><option value="ES">Spagna</option><option value="SE">Svezia</option></select><small id="riepilogo-spedizione">Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.</small><button class="chrome" id="checkout-tribal" type="button"><span>Procedi al pagamento</span></button><div class="checkout-errore" id="checkout-errore" aria-live="polite"></div></div>';
+    const select = document.getElementById('paese-spedizione');
+    select.addEventListener('change', () => {
+      const it = select.value === 'IT';
+      document.getElementById('riepilogo-spedizione').textContent = select.value ? ('Spedizione: ' + (it ? '5,90 €' : '9,90 €') + ' · Consegna: 5–7 giorni lavorativi.') : 'Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.';
+    });
+    document.getElementById('checkout-tribal').addEventListener('click', avviaCheckoutTribal);
+  } else {
+    box.innerHTML += '<div class="carrello-nota">Per gli altri articoli, al momento restano disponibili i rispettivi link di acquisto.</div>';
+  }
+}
+async function avviaCheckoutTribal(){
+  const paese = document.getElementById('paese-spedizione').value;
+  const errore = document.getElementById('checkout-errore');
+  if (!paese){ errore.textContent = 'Seleziona prima il Paese di spedizione.'; return; }
+  const bottone = document.getElementById('checkout-tribal');
+  bottone.disabled = true; bottone.querySelector('span').textContent = 'Apertura pagamento…'; errore.textContent = '';
+  try {
+    const response = await fetch('/api/create-checkout-session', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({product:'tribal-s', country:paese, quantity:CARRELLO.length})});
+    const data = await response.json();
+    if (!response.ok || !data.url) throw new Error(data.error || 'Non è stato possibile avviare il pagamento.');
+    window.location.href = data.url;
+  } catch(err){ errore.textContent = err.message || 'Errore di connessione. Riprova.'; bottone.disabled = false; bottone.querySelector('span').textContent = 'Procedi al pagamento'; }
 }
 document.getElementById('btn-carrello').addEventListener('click', () => { disegnaCarrello(); document.getElementById('carrello').scrollTop = 0; apriSchermata('carrello'); });
 document.getElementById('scheda-carrello').addEventListener('click', () => aggiungiAlCarrello(pezzoAperto, tagliaScelta));
@@ -1347,8 +1379,12 @@ function apriScheda(i){
     notaT.textContent = '';
   }
   document.getElementById('scheda-carrello').style.display = nonAcq(p) ? 'none' : '';
+  compra.onclick = null;
   if (nonAcq(p)){
     compra.href = '#'; compra.querySelector('span').textContent = etichettaStato(p); compra.classList.add('venduto');
+  } else if (p.nome === PRODOTTO_TRIBAL){
+    compra.href = '#'; compra.removeAttribute('target'); compra.querySelector('span').textContent = 'Acquista'; compra.classList.remove('venduto');
+    compra.onclick = e => { e.preventDefault(); if (tagliaScelta !== 'S') return; aggiungiAlCarrello(i, tagliaScelta); disegnaCarrello(); chiudiSchermata('scheda'); apriSchermata('carrello'); };
   } else if (p.stripe){
     compra.href = linkAcquisto(p); compra.target = '_blank'; compra.rel = 'noopener';
     compra.querySelector('span').textContent = 'Acquista'; compra.classList.remove('venduto');

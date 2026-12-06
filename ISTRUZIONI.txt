@@ -1,0 +1,17 @@
+WEINERVILLE - CHECKOUT SPEDIZIONE (TRIBAL LONG SLEEVE TAGLIA S)
+
+File inclusi:
+- index.html: aggiornamento checkout lato sito e tariffe mostrate
+- api/create-checkout-session.js: funzione server Vercel che crea la sessione Stripe
+- package.json: dipendenza Stripe
+
+Installazione nel repository GitHub (root del progetto):
+1. Sostituire il file index.html con quello incluso.
+2. Creare la cartella api se non esiste e caricare api/create-checkout-session.js.
+3. Caricare package.json nella root.
+4. In Vercel > Project > Settings > Environment Variables aggiungere STRIPE_SECRET_KEY con la chiave segreta Stripe (sk_test_... per test oppure sk_live_... per vendite reali). Non inserirla mai nel codice o in GitHub.
+5. Fare redeploy del progetto su Vercel.
+
+La pagina checkout chiede prima il Paese. La funzione server accetta solo i 27 Paesi UE, calcola 5,90 EUR per IT e 9,90 EUR per gli altri 26, e limita il menu indirizzo di Stripe al Paese scelto, così il cliente non può cambiare zona durante il pagamento.
+
+ATTENZIONE: prima di accettare ordini reali va completata e testata la gestione centralizzata dello stock (5 pezzi S) con una riserva/registrazione degli ordini pagati tramite webhook e archivio persistente. Il limite di quantità nel codice non impedisce da solo a due clienti diversi di acquistare contemporaneamente gli ultimi pezzi. Non attivare vendite live finché questo controllo non è pronto e non sono stati fatti pagamenti di prova.
