@@ -384,6 +384,9 @@
   .checkout-box .chrome span{padding:12px;font-size:.65rem;}
   .checkout-box small{font-size:.6rem;line-height:1.5;opacity:.7;}
   .checkout-box .checkout-errore{font-size:.65rem;color:#a21d32;min-height:1em;}
+  .checkout-riepilogo{display:flex;flex-direction:column;gap:7px;padding:10px 0;border-top:1px solid rgba(0,0,0,.15);font-size:.68rem;}
+  .checkout-riepilogo>div{display:flex;justify-content:space-between;gap:12px;}
+  .checkout-totale{font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;}
   .scheda-carrello-btn{padding:3px;}
   .scheda-carrello-btn > span{font-size:.62rem;letter-spacing:.14em;padding:11px 8px;}
   .catalogo-conta{
@@ -1304,11 +1307,15 @@ function disegnaCarrello(){
   box.insertAdjacentHTML('beforeend', '<div class="carrello-tot"><span>Totale prodotti</span><span>€ ' + tot.toFixed(2).replace('.', ',') + '</span></div>');
   const soloTribalS = CARRELLO.length > 0 && CARRELLO.every(eTribaleS);
   if (soloTribalS){
-    box.insertAdjacentHTML('beforeend', '<div class="checkout-box"><label for="paese-spedizione">Paese di spedizione</label><select id="paese-spedizione"><option value="">Seleziona il Paese</option><option value="AT">Austria</option><option value="BE">Belgio</option><option value="BG">Bulgaria</option><option value="HR">Croazia</option><option value="CY">Cipro</option><option value="CZ">Repubblica Ceca</option><option value="DK">Danimarca</option><option value="EE">Estonia</option><option value="FI">Finlandia</option><option value="FR">Francia</option><option value="DE">Germania</option><option value="GR">Grecia</option><option value="HU">Ungheria</option><option value="IE">Irlanda</option><option value="IT">Italia</option><option value="LV">Lettonia</option><option value="LT">Lituania</option><option value="LU">Lussemburgo</option><option value="MT">Malta</option><option value="NL">Paesi Bassi</option><option value="PL">Polonia</option><option value="PT">Portogallo</option><option value="RO">Romania</option><option value="SK">Slovacchia</option><option value="SI">Slovenia</option><option value="ES">Spagna</option><option value="SE">Svezia</option></select><small id="riepilogo-spedizione">Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.</small><button class="chrome" id="checkout-tribal" type="button"><span>Procedi al pagamento</span></button><div class="checkout-errore" id="checkout-errore" aria-live="polite"></div></div>');
+    box.insertAdjacentHTML('beforeend', '<div class="checkout-box"><label for="paese-spedizione">Paese di spedizione</label><select id="paese-spedizione"><option value="">Seleziona il Paese</option><option value="AT">Austria</option><option value="BE">Belgio</option><option value="BG">Bulgaria</option><option value="HR">Croazia</option><option value="CY">Cipro</option><option value="CZ">Repubblica Ceca</option><option value="DK">Danimarca</option><option value="EE">Estonia</option><option value="FI">Finlandia</option><option value="FR">Francia</option><option value="DE">Germania</option><option value="GR">Grecia</option><option value="HU">Ungheria</option><option value="IE">Irlanda</option><option value="IT">Italia</option><option value="LV">Lettonia</option><option value="LT">Lituania</option><option value="LU">Lussemburgo</option><option value="MT">Malta</option><option value="NL">Paesi Bassi</option><option value="PL">Polonia</option><option value="PT">Portogallo</option><option value="RO">Romania</option><option value="SK">Slovacchia</option><option value="SI">Slovenia</option><option value="ES">Spagna</option><option value="SE">Svezia</option></select><small id="riepilogo-spedizione">Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.</small><div class="checkout-riepilogo"><div><span>Spedizione</span><strong id="costo-spedizione">Seleziona il Paese</strong></div><div class="checkout-totale"><span>Totale da pagare</span><strong id="totale-checkout">—</strong></div></div><button class="chrome" id="checkout-tribal" type="button"><span>Procedi al pagamento</span></button><div class="checkout-errore" id="checkout-errore" aria-live="polite"></div></div>');
     const select = document.getElementById('paese-spedizione');
     select.addEventListener('change', () => {
       const it = select.value === 'IT';
+      const shipping = select.value ? (it ? 5.90 : 9.90) : null;
+      const euro = n => '€ ' + n.toFixed(2).replace('.', ',');
       document.getElementById('riepilogo-spedizione').textContent = select.value ? ('Spedizione: ' + (it ? '5,90 €' : '9,90 €') + ' · Consegna: 5–7 giorni lavorativi.') : 'Italia: 5,90 € · altri Paesi UE: 9,90 € · consegna stimata: 5–7 giorni lavorativi.';
+      document.getElementById('costo-spedizione').textContent = shipping === null ? 'Seleziona il Paese' : euro(shipping);
+      document.getElementById('totale-checkout').textContent = shipping === null ? '—' : euro(tot + shipping);
     });
     document.getElementById('checkout-tribal').addEventListener('click', avviaCheckoutTribal);
   } else {
